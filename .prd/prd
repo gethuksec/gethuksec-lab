@@ -1,0 +1,4539 @@
+# Product Requirements Document (PRD)
+## GethukSec - Platform Training Cybersecurity Online
+
+**Version**: 1.0  
+**Last Updated**: 30 Desember 2025  
+**Document Owner**: Product Team  
+**Status**: Draft
+
+---
+
+## 1. Executive Summary
+
+### 1.1 Product Vision
+Membangun platform training cybersecurity online interaktif yang mengadopsi model gamifikasi dari HackTheBox, TryHackMe, dan HackSmarter, dengan fokus pada pembelajaran praktis berbasis challenge dan hands-on labs untuk OWASP security frameworks.
+
+### 1.2 Target Audience
+- Security enthusiasts pemula hingga intermediate
+- Developer yang ingin meningkatkan security awareness
+- IT professionals yang ingin beralih ke cybersecurity
+- Students di bidang IT/Computer Science
+- Corporate teams untuk security training
+
+### 1.3 Core Value Proposition
+Platform training yang menggabungkan teori OWASP standards dengan praktik hands-on melalui vulnerable environments, dilengkapi tracking progress, ranking system, dan sertifikasi.
+
+---
+
+## 2. Product Goals & Success Metrics
+
+### 2.1 Business Goals
+- Menjadi platform training cybersecurity berbahasa Indonesia terdepan
+- Membangun community security professionals di Indonesia
+- Menyediakan pathway pembelajaran terstruktur dari beginner hingga advanced
+- Menciptakan sumber income melalui premium membership dan corporate training
+
+### 2.2 Success Metrics (KPI)
+- **User Acquisition**: 10,000 registered users dalam 6 bulan pertama
+- **Engagement**: 40% MAU (Monthly Active Users), 60% completion rate per module
+- **Retention**: 50% user retention setelah 3 bulan
+- **Monetization**: 15% conversion rate free to premium dalam 3 bulan
+- **Learning Effectiveness**: 80% users menunjukkan skill improvement melalui challenge completion
+
+---
+
+## 3. Market Analysis
+
+### 3.1 Competitive Landscape
+
+| Platform | Strengths | Weaknesses | Differentiation Opportunity |
+|----------|-----------|------------|----------------------------|
+| **HackTheBox** | Realistic scenarios, strong community | Steep learning curve, mostly English | Lebih guided, bahasa Indonesia |
+| **TryHackMe** | Beginner-friendly, structured paths | Limited advanced content | Fokus OWASP + local context |
+| **HackSmarter** | Gamified, engaging | Limited free content | More comprehensive free tier |
+
+### 3.2 Market Gap
+- Kurangnya platform cybersecurity training berbahasa Indonesia
+- Tidak ada platform yang fokus spesifik ke OWASP Top 10 + variants
+- Minimnya konten security untuk konteks Indonesia/APAC
+
+---
+
+## 4. Core Features & Requirements
+
+### 4.1 Learning Modules (Primary Content)
+
+Platform akan fokus pada 4 kategori utama berdasarkan OWASP frameworks:
+
+#### 4.1.1 OWASP API Security Top 10 (2023)
+**Source**: https://owasp.org/API-Security/editions/2023/en/0x00-header/
+
+**Modules**:
+1. API1:2023 - Broken Object Level Authorization (BOLA)
+2. API2:2023 - Broken Authentication
+3. API3:2023 - Broken Object Property Level Authorization
+4. API4:2023 - Unrestricted Resource Consumption
+5. API5:2023 - Broken Function Level Authorization (BFLA)
+6. API6:2023 - Unrestricted Access to Sensitive Business Flows
+7. API7:2023 - Server Side Request Forgery (SSRF)
+8. API8:2023 - Security Misconfiguration
+9. API9:2023 - Improper Inventory Management
+10. API10:2023 - Unsafe Consumption of APIs
+
+**Format per Module**:
+- Teori & Penjelasan (15-20 menit read)
+- Real-world case studies
+- Hands-on lab environment (vulnerable API)
+- 3-5 challenges (easy → medium → hard)
+- Cheat sheet & remediation guide
+
+#### 4.1.2 OWASP Web Application Top 10 (2025)
+**Source**: https://owasp.org/Top10/2025/
+
+**Modules**:
+1. A01:2025 - Broken Access Control
+2. A02:2025 - Cryptographic Failures
+3. A03:2025 - Injection
+4. A04:2025 - Insecure Design
+5. A05:2025 - Security Misconfiguration
+6. A06:2025 - Vulnerable and Outdated Components
+7. A07:2025 - Identification and Authentication Failures
+8. A08:2025 - Software and Data Integrity Failures
+9. A09:2025 - Security Logging and Monitoring Failures
+10. A10:2025 - Server-Side Request Forgery (SSRF)
+
+**Format per Module**: Same as API Security
+
+#### 4.1.3 OWASP LLM Top 10 for GenAI (2025)
+**Source**: https://genai.owasp.org/llm-top-10/
+
+**Modules**:
+1. LLM01 - Prompt Injection
+2. LLM02 - Sensitive Information Disclosure
+3. LLM03 - Supply Chain Vulnerabilities
+4. LLM04 - Data and Model Poisoning
+5. LLM05 - Improper Output Handling
+6. LLM06 - Excessive Agency
+7. LLM07 - System Prompt Leakage
+8. LLM08 - Vector and Embedding Weaknesses
+9. LLM09 - Misinformation
+10. LLM10 - Unbounded Consumption
+
+**Format per Module**: 
+- Teori & AI security fundamentals
+- Prompt injection playground
+- LLM exploitation challenges
+- Defense techniques & best practices
+
+#### 4.1.4 OWASP Mobile Top 10 (2024)
+**Source**: https://owasp.org/www-project-mobile-top-10/
+
+**Modules**:
+1. M01 - Improper Credential Usage
+2. M02 - Inadequate Supply Chain Security
+3. M03 - Insecure Authentication/Authorization
+4. M04 - Insufficient Input/Output Validation
+5. M05 - Insecure Communication
+6. M06 - Inadequate Privacy Controls
+7. M07 - Insufficient Binary Protections
+8. M08 - Security Misconfiguration
+9. M09 - Insecure Data Storage
+10. M10 - Insufficient Cryptography
+
+**Format per Module**:
+- Mobile security fundamentals
+- Android/iOS specific vulnerabilities
+- Mobile app lab environment
+- Reverse engineering basics
+- Static & dynamic analysis challenges
+
+### 4.2 Platform Architecture
+
+#### 4.2.1 User Management System
+
+**Features**:
+- User registration & authentication (email/password, OAuth Google)
+- Profile management (avatar, bio, skills, achievements)
+- Account tiers: Free, Premium, Enterprise
+- Role-based access control (User, Moderator, Admin, Content Creator)
+
+**Technical Requirements**:
+- JWT-based authentication
+- Password hashing (bcrypt/argon2)
+- Email verification
+- Password reset flow
+- 2FA support (optional, premium feature)
+
+#### 4.2.2 Learning Path System
+
+**Features**:
+- Structured learning paths per category
+- Prerequisite system (unlock next module after completing previous)
+- Flexible learning: users can jump to specific modules (premium)
+- Progress tracking per module and overall
+- Estimated completion time per module
+
+**User Flow**:
+```
+Home → Choose Category → View Learning Path → Select Module → 
+Read Theory → Launch Lab → Solve Challenges → Submit Flags → 
+Earn Points → Unlock Next Module
+```
+
+#### 4.2.3 Challenge & Lab Environment
+
+**Features**:
+- Isolated vulnerable environments (Docker containers)
+- On-demand instance spawning
+- Time-limited sessions (2 hours per instance, extendable)
+- Instance management dashboard
+- Flag submission system
+- Hint system (costs points)
+- Walkthrough/Write-ups (unlocked after completion or premium)
+
+**Technical Requirements**:
+- Docker orchestration (Kubernetes recommended)
+- Auto-scaling for peak usage
+- Network isolation between user instances
+- Automatic instance cleanup
+- Resource monitoring & limits
+
+**Lab Types**:
+1. **Guided Labs**: Step-by-step tutorial mode
+2. **Challenge Labs**: Find and exploit vulnerability yourself
+3. **CTF-style**: Multiple flags in one environment
+4. **Real-world Scenarios**: Complex multi-step exploits
+
+#### 4.2.4 Gamification System
+
+**Point System**:
+- Challenge completion: 10-100 points (based on difficulty)
+- First blood bonus: +50 points (first to solve)
+- Speed bonus: Complete within X time
+- Streak bonus: Daily login/activity streak
+- Community contribution: +points for write-ups, helping others
+
+**Ranking System**:
+- Global leaderboard (all-time, monthly, weekly)
+- Category-specific leaderboards
+- User ranking tiers:
+  - Novice (0-500 points)
+  - Apprentice (501-1500)
+  - Professional (1501-3500)
+  - Expert (3501-7000)
+  - Master (7001-15000)
+  - Legend (15001+)
+
+**Badges & Achievements**:
+- Category completion badges (Complete all API Security modules)
+- Skill badges (Master of Injection, SSRF Hunter)
+- Special achievements (100 days streak, Night Owl, Speed Demon)
+- Limited edition badges (Early adopter, Beta tester)
+
+**Streak System**:
+- Daily activity tracking
+- Streak rewards (7 days = special badge, 30 days = premium trial)
+- Streak protection (1 freeze per month, premium feature)
+
+#### 4.2.5 Community Features
+
+**Forum/Discussion**:
+- Per-module discussion threads
+- Q&A system (upvote/downvote)
+- Tag system for topics
+- Moderator tools
+
+**Write-ups**:
+- Users can publish challenge write-ups
+- Markdown support with code highlighting
+- Upvote/downvote system
+- Featured write-ups (curated by team)
+- Write-up rewards (bonus points)
+
+**User Interaction**:
+- Follow system
+- Direct messaging (premium feature)
+- Team/clan system for collaborative learning
+- Mentorship program (match experts with beginners)
+
+#### 4.2.6 Certification System
+
+**Certificates**:
+- Category completion certificates
+- Overall platform certificate (complete all 4 categories)
+- Downloadable PDF with unique verification code
+- LinkedIn shareable
+- Verification portal for employers
+
+**Requirements for Certificate**:
+- Complete 100% of modules in category
+- Achieve minimum 80% score on final assessment
+- Complete in-depth capstone challenge
+
+### 4.3 Content Management System (Admin)
+
+**Features**:
+- Module creation & editing (WYSIWYG editor)
+- Challenge management (upload VMs, set flags, difficulty)
+- User management & moderation tools
+- Analytics dashboard (user engagement, completion rates)
+- Content scheduling & versioning
+- Bulk operations
+
+---
+
+## 5. Technical Specifications
+
+### 5.1 Tech Stack Recommendations (Modern, Secure, Production-Ready)
+
+#### Frontend (Type-Safe, Fast, Secure)
+
+**Core Framework**:
+- **Next.js 15+** (App Router, React Server Components)
+  - Server Actions untuk mutations (no API routes needed for simple ops)
+  - Streaming SSR untuk performance
+  - Built-in security headers
+  - Automatic code splitting
+  
+**Why Next.js 15**:
+```typescript
+// Server Component (default) - auto-cached, secure
+export default async function DashboardPage() {
+  const user = await getUser(); // Direct DB call, no API layer
+  return <Dashboard user={user} />;
+}
+
+// Server Action - type-safe, CSRF protected
+'use server'
+export async function submitFlag(formData: FormData) {
+  const session = await getServerSession();
+  // Validation logic here
+}
+```
+
+**Styling & UI**:
+- **Tailwind CSS 4.0** (with JIT, custom design system)
+- **Radix UI Primitives** (accessible, unstyled components)
+- **CVA (Class Variance Authority)** untuk component variants
+- **Tailwind Merge** untuk conditional classes
+
+```typescript
+// Type-safe component with variants
+const button = cva('base-classes', {
+  variants: {
+    intent: {
+      primary: 'bg-accent-primary',
+      danger: 'bg-accent-danger'
+    },
+    size: { sm: 'px-3 py-1', lg: 'px-6 py-3' }
+  }
+});
+```
+
+**State Management** (Modern, No Redux Bloat):
+- **Zustand** (100 bytes, TypeScript first)
+- **TanStack Query v5** (server state, caching, optimistic updates)
+- **Jotai** (atomic state untuk complex UI)
+
+```typescript
+// Zustand store - simple, type-safe
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+interface AuthState {
+  user: User | null;
+  login: (user: User) => void;
+  logout: () => void;
+}
+
+export const useAuth = create<AuthState>()(
+  persist(
+    (set) => ({
+      user: null,
+      login: (user) => set({ user }),
+      logout: () => set({ user: null })
+    }),
+    { name: 'auth-storage' }
+  )
+);
+```
+
+**Data Fetching & Caching**:
+- **TanStack Query v5** (not SWR, better TypeScript support)
+
+```typescript
+// Type-safe queries with automatic caching
+const { data, isLoading } = useQuery({
+  queryKey: ['challenges', moduleId],
+  queryFn: () => getChallenges(moduleId),
+  staleTime: 5 * 60 * 1000, // 5 min cache
+  gcTime: 10 * 60 * 1000 // 10 min garbage collection
+});
+
+// Optimistic updates
+const mutation = useMutation({
+  mutationFn: submitFlag,
+  onMutate: async (newFlag) => {
+    // Cancel outgoing refetches
+    await queryClient.cancelQueries({ queryKey: ['challenge'] });
+    // Snapshot previous value
+    const previous = queryClient.getQueryData(['challenge']);
+    // Optimistically update
+    queryClient.setQueryData(['challenge'], (old) => ({...old, submitted: true}));
+    return { previous };
+  },
+  onError: (err, newFlag, context) => {
+    // Rollback on error
+    queryClient.setQueryData(['challenge'], context.previous);
+  }
+});
+```
+
+**Code Editor & Terminal**:
+- **CodeMirror 6** (not Monaco - lighter, more customizable)
+- **Xterm.js** + **xterm-addon-fit** (terminal emulator)
+
+**Form Handling** (Type-safe validation):
+- **React Hook Form v7** + **Zod** (schema validation)
+
+```typescript
+// Type-safe form with validation
+const formSchema = z.object({
+  flag: z.string().min(10).regex(/^FLAG\{.+\}$/),
+});
+
+type FormData = z.infer<typeof formSchema>;
+
+const form = useForm<FormData>({
+  resolver: zodResolver(formSchema)
+});
+```
+
+**Charts & Visualization**:
+- **Recharts** (React native, simple)
+- **D3.js** (for complex custom viz)
+
+**Icons**:
+- **Lucide React** (tree-shakeable, 1000+ icons)
+
+#### Backend (Type-Safe, Scalable, Secure by Default)
+
+**RECOMMENDED: Go Backend** (Better for security platform)
+
+**Why Go over Node.js**:
+- ✅ Better performance (compiled, not interpreted)
+- ✅ Built-in concurrency (goroutines)
+- ✅ Smaller memory footprint
+- ✅ Static typing (catch bugs at compile time)
+- ✅ Better for container orchestration
+- ✅ Industry standard for security tools
+
+**Go Stack**:
+```go
+// Main Stack
+Framework:     Fiber v3 (Express-like, but 10x faster)
+Database:      PostgreSQL 16+
+ORM:           GORM v2 (or sqlc for pure SQL)
+Validation:    go-playground/validator
+Auth:          golang-jwt/jwt
+Config:        viper (env management)
+Logging:       zerolog (structured, fast)
+Testing:       testify + gomock
+
+// Example: Type-safe route with validation
+type SubmitFlagRequest struct {
+    Flag string `json:"flag" validate:"required,min=10"`
+}
+
+func SubmitFlag(c *fiber.Ctx) error {
+    req := new(SubmitFlagRequest)
+    if err := c.BodyParser(req); err != nil {
+        return c.Status(400).JSON(fiber.Map{"error": "Invalid request"})
+    }
+    
+    // Validate
+    if err := validator.New().Struct(req); err != nil {
+        return c.Status(400).JSON(fiber.Map{"error": err.Error()})
+    }
+    
+    // Business logic
+    return c.JSON(fiber.Map{"success": true})
+}
+```
+
+**Alternative: Node.js/TypeScript** (if team familiar)
+```typescript
+// Modern Node.js Stack
+Runtime:       Bun 1.0+ (not Node.js - 3x faster, built-in TypeScript)
+Framework:     Hono (fastest, edge-ready)
+Database:      PostgreSQL with Drizzle ORM
+Validation:    Zod
+Auth:          @auth/core (formerly NextAuth)
+Queue:         BullMQ
+Testing:       Vitest
+
+// Example: Type-safe API with Hono + Zod
+import { Hono } from 'hono';
+import { zValidator } from '@hono/zod-validator';
+import { z } from 'zod';
+
+const app = new Hono();
+
+const submitSchema = z.object({
+  flag: z.string().min(10)
+});
+
+app.post('/api/submit', 
+  zValidator('json', submitSchema),
+  async (c) => {
+    const { flag } = c.req.valid('json'); // Type-safe!
+    // Business logic
+    return c.json({ success: true });
+  }
+);
+```
+
+**Database**:
+- **PostgreSQL 16+** (JSONB, full-text search, row-level security)
+- **Redis 7+** (caching, sessions, queues, rate limiting)
+- **Connection Pooling**: PgBouncer
+
+```sql
+-- Row-level security example (secure by default)
+CREATE POLICY user_challenges ON user_challenges
+  FOR ALL
+  TO authenticated
+  USING (user_id = current_user_id());
+
+-- Automatic timestamps
+CREATE TABLE challenges (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TRIGGER update_timestamp
+  BEFORE UPDATE ON challenges
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+```
+
+**ORM/Query Builder**:
+- **Go**: GORM v2 or sqlc (compile-time SQL validation)
+- **Node.js**: Drizzle ORM (type-safe, no magic)
+
+```typescript
+// Drizzle - type-safe SQL queries
+import { db } from './db';
+import { challenges, userChallenges } from './schema';
+import { eq, and } from 'drizzle-orm';
+
+// Fully typed query
+const userProgress = await db
+  .select()
+  .from(userChallenges)
+  .where(
+    and(
+      eq(userChallenges.userId, userId),
+      eq(userChallenges.solved, true)
+    )
+  );
+```
+
+**Authentication & Authorization** (SECURE BY DEFAULT):
+
+```typescript
+// Modern auth with @auth/core (not Passport.js)
+import { Auth } from '@auth/core';
+import Credentials from '@auth/core/providers/credentials';
+import { DrizzleAdapter } from '@auth/drizzle-adapter';
+
+export const authConfig = {
+  adapter: DrizzleAdapter(db),
+  providers: [
+    Credentials({
+      credentials: {
+        email: { label: "Email", type: "email" },
+        password: { label: "Password", type: "password" }
+      },
+      authorize: async (credentials) => {
+        // Hash verification
+        const user = await db.query.users.findFirst({
+          where: eq(users.email, credentials.email)
+        });
+        
+        if (!user) return null;
+        
+        const valid = await Bun.password.verify(
+          credentials.password, 
+          user.passwordHash
+        );
+        
+        return valid ? user : null;
+      }
+    })
+  ],
+  session: {
+    strategy: 'jwt',
+    maxAge: 30 * 24 * 60 * 60, // 30 days
+  },
+  cookies: {
+    sessionToken: {
+      name: '__Secure-next-auth.session-token',
+      options: {
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+        secure: true // HTTPS only
+      }
+    }
+  },
+  callbacks: {
+    jwt: async ({ token, user }) => {
+      if (user) {
+        token.id = user.id;
+        token.role = user.role;
+      }
+      return token;
+    },
+    session: async ({ session, token }) => {
+      session.user.id = token.id;
+      session.user.role = token.role;
+      return session;
+    }
+  }
+};
+```
+
+**Password Hashing**:
+```typescript
+// Use Argon2id (not bcrypt - more secure, faster)
+import { hash, verify } from '@node-rs/argon2';
+
+// Hash password
+const hashed = await hash(password, {
+  memoryCost: 19456,
+  timeCost: 2,
+  outputLen: 32,
+  parallelism: 1,
+});
+
+// Verify
+const valid = await verify(hashed, password);
+```
+
+**Rate Limiting** (Prevent brute force):
+```typescript
+// Redis-based rate limiting
+import { Ratelimit } from '@upstash/ratelimit';
+import { Redis } from '@upstash/redis';
+
+const ratelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(10, '10 s'), // 10 req per 10s
+  analytics: true,
+});
+
+// Apply to routes
+app.use(async (c, next) => {
+  const ip = c.req.header('x-forwarded-for') ?? 'anonymous';
+  const { success, reset } = await ratelimit.limit(ip);
+  
+  if (!success) {
+    return c.json({ error: 'Too many requests' }, 429);
+  }
+  
+  await next();
+});
+```
+
+**API Security Headers**:
+```typescript
+// Helmet.js equivalent for Hono
+app.use('*', async (c, next) => {
+  c.header('X-Frame-Options', 'DENY');
+  c.header('X-Content-Type-Options', 'nosniff');
+  c.header('X-XSS-Protection', '1; mode=block');
+  c.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  c.header('Content-Security-Policy', "default-src 'self'");
+  c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+  c.header('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  await next();
+});
+```
+
+**Input Validation & Sanitization**:
+```typescript
+// ALWAYS validate and sanitize
+import { z } from 'zod';
+import DOMPurify from 'isomorphic-dompurify';
+
+const userInputSchema = z.object({
+  username: z.string()
+    .min(3).max(20)
+    .regex(/^[a-zA-Z0-9_]+$/, 'Alphanumeric only'),
+  email: z.string().email(),
+  bio: z.string().max(500).optional()
+});
+
+// Sanitize HTML input
+const sanitized = DOMPurify.sanitize(userInput.bio);
+```
+
+**Queue System** (For async tasks):
+```typescript
+// BullMQ - Redis-based job queue
+import { Queue, Worker } from 'bullmq';
+
+const instanceQueue = new Queue('instances', {
+  connection: { host: 'localhost', port: 6379 }
+});
+
+// Add job
+await instanceQueue.add('spawn', {
+  userId: '123',
+  challengeId: '456',
+  dockerImage: 'vulnerable-app:latest'
+});
+
+// Process jobs
+const worker = new Worker('instances', async (job) => {
+  const { userId, challengeId, dockerImage } = job.data;
+  // Spawn Docker container
+  const container = await spawnContainer(dockerImage);
+  // Update database
+  await db.insert(instances).values({
+    userId,
+    challengeId,
+    containerId: container.id,
+    status: 'running'
+  });
+}, { connection: { host: 'localhost', port: 6379 } });
+```
+
+#### DevOps & Infrastructure (Production-Grade)
+
+**Containerization**:
+- **Docker** with multi-stage builds
+- **Docker Compose** for local dev
+
+```dockerfile
+# Multi-stage Dockerfile (optimized, secure)
+FROM golang:1.22-alpine AS builder
+
+WORKDIR /app
+COPY go.* ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o main .
+
+# Final stage - minimal image
+FROM alpine:latest  
+RUN apk --no-cache add ca-certificates
+WORKDIR /root/
+COPY --from=builder /app/main .
+
+# Non-root user (security best practice)
+RUN adduser -D -u 1000 appuser
+USER appuser
+
+EXPOSE 8080
+CMD ["./main"]
+```
+
+**Orchestration**:
+- **Kubernetes (K8s)** for production
+- **K3s** for development/testing (lightweight)
+- **Helm Charts** for deployment management
+
+```yaml
+# Kubernetes deployment with security best practices
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gethuksec-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gethuksec-api
+  template:
+    metadata:
+      labels:
+        app: gethuksec-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: api
+        image: gethuksec/api:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: url
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+```
+
+**CI/CD Pipeline** (GitHub Actions):
+```yaml
+# .github/workflows/deploy.yml
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      
+      - name: Run tests
+        run: go test -v -race -coverprofile=coverage.out ./...
+      
+      - name: Security scan
+        uses: securego/gosec@master
+        with:
+          args: './...'
+  
+  build-and-deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build Docker image
+        run: docker build -t gethuksec/api:${{ github.sha }} .
+      
+      - name: Scan image for vulnerabilities
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: 'gethuksec/api:${{ github.sha }}'
+          severity: 'CRITICAL,HIGH'
+      
+      - name: Push to registry
+        run: |
+          docker tag gethuksec/api:${{ github.sha }} gethuksec/api:latest
+          docker push gethuksec/api:latest
+      
+      - name: Deploy to K8s
+        uses: azure/k8s-deploy@v4
+        with:
+          manifests: |
+            k8s/deployment.yml
+            k8s/service.yml
+```
+
+**Monitoring & Observability**:
+- **Prometheus** + **Grafana** (metrics & dashboards)
+- **Loki** (log aggregation)
+- **Tempo** (distributed tracing)
+- **OpenTelemetry** (unified observability)
+
+```typescript
+// OpenTelemetry instrumentation
+import { trace, SpanStatusCode } from '@opentelemetry/api';
+
+const tracer = trace.getTracer('gethuksec-api');
+
+app.post('/api/submit', async (c) => {
+  return await tracer.startActiveSpan('submit-flag', async (span) => {
+    try {
+      span.setAttribute('user.id', userId);
+      span.setAttribute('challenge.id', challengeId);
+      
+      const result = await validateFlag(flag);
+      
+      span.setStatus({ code: SpanStatusCode.OK });
+      return c.json(result);
+    } catch (error) {
+      span.recordException(error);
+      span.setStatus({ code: SpanStatusCode.ERROR });
+      throw error;
+    } finally {
+      span.end();
+    }
+  });
+});
+```
+
+**Logging** (Structured):
+```go
+// Zerolog - structured logging in Go
+import (
+    "github.com/rs/zerolog"
+    "github.com/rs/zerolog/log"
+)
+
+func main() {
+    zerolog.TimeFieldFormat = zerolog.TimeFormatUnix
+    
+    log.Info().
+        Str("service", "gethuksec-api").
+        Str("version", "1.0.0").
+        Msg("Starting server")
+}
+
+func SubmitFlag(c *fiber.Ctx) error {
+    log.Info().
+        Str("user_id", userId).
+        Str("challenge_id", challengeId).
+        Str("flag", "[REDACTED]").
+        Msg("Flag submission attempt")
+}
+```
+
+**Security Scanning**:
+- **Trivy** (container vulnerability scanning)
+- **SonarQube** (code quality & security)
+- **Snyk** (dependency scanning)
+- **OWASP Dependency-Check**
+
+#### Lab Infrastructure (Secure Container Orchestration)
+
+**Container Security**:
+```yaml
+# Network Policy - Isolate user instances
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: instance-isolation
+spec:
+  podSelector:
+    matchLabels:
+      type: user-instance
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: gethuksec-api
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: gethuksec-api
+  # No internet access by default
+```
+
+**Resource Limits** (Prevent abuse):
+```yaml
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: instance-quota
+  namespace: user-instances
+spec:
+  hard:
+    requests.cpu: "10"
+    requests.memory: 20Gi
+    limits.cpu: "20"
+    limits.memory: 40Gi
+    persistentvolumeclaims: "50"
+    pods: "50"
+```
+
+**Container Runtime Security**:
+- **gVisor** or **Kata Containers** (additional isolation)
+- **Falco** (runtime security monitoring)
+- **AppArmor/SELinux** profiles
+
+```go
+// Spawn container with security constraints
+func SpawnContainer(image string) (*docker.Container, error) {
+    container, err := dockerClient.CreateContainer(docker.CreateContainerOptions{
+        Config: &docker.Config{
+            Image: image,
+            Labels: map[string]string{
+                "user.id": userId,
+                "challenge.id": challengeId,
+            },
+        },
+        HostConfig: &docker.HostConfig{
+            // Resource limits
+            Memory: 512 * 1024 * 1024, // 512MB
+            CPUQuota: 50000, // 50% of one CPU
+            
+            // Security options
+            SecurityOpt: []string{
+                "no-new-privileges:true",
+                "seccomp=default",
+            },
+            
+            // No privileged mode
+            Privileged: false,
+            
+            // Read-only root filesystem
+            ReadonlyRootfs: true,
+            
+            // Network isolation
+            NetworkMode: "none",
+            
+            // Drop all capabilities
+            CapDrop: []string{"ALL"},
+        },
+    })
+    
+    return container, err
+}
+```
+
+**Auto-cleanup**:
+```go
+// Automatic instance cleanup after expiry
+func CleanupExpiredInstances() {
+    ticker := time.NewTicker(5 * time.Minute)
+    defer ticker.Stop()
+    
+    for range ticker.C {
+        var instances []Instance
+        db.Where("expires_at < ?", time.Now()).Find(&instances)
+        
+        for _, instance := range instances {
+            // Stop and remove container
+            dockerClient.StopContainer(instance.ContainerID, 10)
+            dockerClient.RemoveContainer(docker.RemoveContainerOptions{
+                ID: instance.ContainerID,
+                Force: true,
+            })
+            
+            // Update database
+            db.Model(&instance).Update("status", "terminated")
+            
+            log.Info().
+                Str("container_id", instance.ContainerID).
+                Str("user_id", instance.UserID).
+                Msg("Cleaned up expired instance")
+        }
+    }
+}
+```
+
+### 5.2 Database Schema (Optimized, Indexed, Secure)
+
+**PostgreSQL Schema with Best Practices**:
+
+```sql
+-- Enable UUID extension
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- Users table
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  email VARCHAR(255) UNIQUE NOT NULL,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL, -- Argon2id hashed
+  role VARCHAR(20) DEFAULT 'user' CHECK (role IN ('user', 'moderator', 'admin', 'creator')),
+  tier VARCHAR(20) DEFAULT 'free' CHECK (tier IN ('free', 'premium', 'enterprise')),
+  
+  -- Gamification
+  points INTEGER DEFAULT 0,
+  rank INTEGER DEFAULT 0,
+  streak_count INTEGER DEFAULT 0,
+  last_activity_at TIMESTAMPTZ,
+  
+  -- Metadata
+  email_verified BOOLEAN DEFAULT FALSE,
+  avatar_url TEXT,
+  bio TEXT,
+  github_url TEXT,
+  twitter_url TEXT,
+  
+  -- Audit
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  deleted_at TIMESTAMPTZ, -- Soft delete
+  
+  -- Indexes for performance
+  CONSTRAINT username_length CHECK (char_length(username) >= 3),
+  CONSTRAINT email_format CHECK (email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}
+
+### 5.3 API Endpoints (Key Routes)
+
+```
+Auth:
+POST   /api/auth/register
+POST   /api/auth/login
+POST   /api/auth/logout
+GET    /api/auth/me
+POST   /api/auth/forgot-password
+
+Modules:
+GET    /api/modules
+GET    /api/modules/:id
+GET    /api/modules/:id/challenges
+POST   /api/modules/:id/start
+
+Challenges:
+GET    /api/challenges/:id
+POST   /api/challenges/:id/submit-flag
+POST   /api/challenges/:id/request-hint
+
+Labs:
+POST   /api/labs/spawn
+DELETE /api/labs/:instanceId/terminate
+GET    /api/labs/:instanceId/status
+POST   /api/labs/:instanceId/extend
+
+Leaderboard:
+GET    /api/leaderboard/global
+GET    /api/leaderboard/category/:category
+
+User:
+GET    /api/users/:id/profile
+GET    /api/users/:id/progress
+GET    /api/users/:id/achievements
+PATCH  /api/users/me/profile
+
+Community:
+GET    /api/posts
+POST   /api/posts
+GET    /api/posts/:id
+POST   /api/posts/:id/vote
+```
+
+### 5.4 Security Considerations
+
+**Platform Security**:
+- Input validation & sanitization (prevent XSS, SQL injection)
+- Rate limiting on all endpoints
+- CORS policy
+- CSP headers
+- Secure session management
+- Regular security audits & penetration testing
+
+**Lab Security**:
+- Network isolation between instances
+- Resource limits (CPU, memory, disk)
+- No outbound internet access from labs (unless required)
+- Monitoring for abuse/crypto mining
+- Regular image scanning for vulnerabilities
+- Automated cleanup of old instances
+
+---
+
+## 6. Design & User Experience
+
+### 6.1 Design Philosophy & Principles
+
+**CRITICAL: Anti-Mainstream AI Design Guidelines**
+
+Platform ini harus terasa seperti tool profesional untuk security researchers, BUKAN seperti aplikasi AI/SaaS generik. Prioritaskan fungsionalitas, minimalism, dan estetika hacker culture.
+
+#### Design Principles
+
+**DO's** ✅:
+- **Dark-first design** dengan subtle accents (inspired by terminal/IDE)
+- **Minimalist & functional** - setiap elemen punya purpose
+- **Typography-focused** - let the content breathe, minimal decorative elements
+- **Subtle animations** - smooth micro-interactions, nothing flashy
+- **Grid-based layouts** - clean, structured, professional
+- **Monospace elements** - untuk code, IPs, flags, technical data
+- **Muted color palette** - dark backgrounds dengan accent colors yang understated
+- **Terminal aesthetics** - glowing text effects, scanlines (subtle), matrix-style elements
+- **Data visualization** - charts dan graphs yang clean dan informative
+- **Glassmorphism** (very subtle) - untuk cards/modals, bukan overused
+- **Cyber-punk touches** - tapi jangan berlebihan, keep it classy
+
+**DON'Ts** ❌:
+- ❌ **NO gradient backgrounds everywhere** (HTB/THM tidak pakai gradient berlebihan)
+- ❌ **NO 3D illustrations or mascots** (tidak perlu friendly characters)
+- ❌ **NO rounded corners overload** (use sharp edges, calculated border-radius)
+- ❌ **NO colorful badges/pills everywhere** (muted colors only)
+- ❌ **NO "bubbly" SaaS feel** (Notion, Linear style - terlalu soft)
+- ❌ **NO excessive shadows/depth** (flat-ish design preferred)
+- ❌ **NO motivational quotes/gambar inspiratif** (kita bukan self-help app)
+- ❌ **NO ChatGPT-style chat bubbles** (kalau ada chat, make it minimal)
+- ❌ **NO "friendly" onboarding mascots** (no clippy-style assistants)
+- ❌ **NO glossy buttons** (flat or subtle gradients only)
+- ❌ **NO rainbow color schemes** (stick to 2-3 main colors)
+- ❌ **NO auto-playing videos/animations** on landing
+- ❌ **NO popup modals untuk everything** (use inline interactions)
+- ❌ **NO excessive whitespace** (efficient use of space)
+- ❌ **NO emoji overuse** 🚫 (rare and purposeful only)
+
+#### Visual References (Inspiration)
+
+**Primary Inspiration**:
+1. **HackTheBox** (hackthebox.com)
+   - Dark green accents (#9FEF00)
+   - Grid-based dashboard
+   - Minimal card designs
+   - Terminal-inspired UI
+   - Clean data tables
+   - Subtle glowing effects
+
+2. **TryHackMe** (tryhackme.com)
+   - Red accent (#E2445C)
+   - Room-based navigation
+   - Progress tracking UI
+   - Clean badges
+   - Dark navy backgrounds
+   - Organized learning paths
+
+3. **HackSmarter** (hacksmarter.tech)
+   - Purple/blue accents
+   - Gamification done right
+   - Clean leaderboards
+   - Minimal card UI
+
+**Secondary Inspiration** (for specific elements):
+- **GitHub Dark Theme**: Code blocks, file trees
+- **VSCode Dark+**: Editor aesthetics
+- **Vercel Dashboard**: Clean tables, status indicators
+- **Linear App**: Keyboard-first navigation, command palette
+- **Stripe Dashboard**: Data visualization, clean charts
+- **Terminal emulators**: Hyper, iTerm2 (color schemes)
+
+### 6.2 Design System
+
+**Color Palette** (Based on gethuksec.id + HTB/THM style):
+
+```css
+/* Background Colors */
+--bg-primary: #0a0e27;        /* Deep dark blue/black */
+--bg-secondary: #141B2D;      /* Card backgrounds */
+--bg-tertiary: #1E293B;       /* Hover states */
+--bg-elevated: #1F2937;       /* Modals, dropdowns */
+
+/* Accent Colors (MUST be muted) */
+--accent-primary: #10B981;    /* Success, completed - muted green */
+--accent-secondary: #3B82F6;  /* Info, links - muted blue */
+--accent-danger: #EF4444;     /* Errors, critical - muted red */
+--accent-warning: #F59E0B;    /* Warnings - muted orange */
+--accent-special: #8B5CF6;    /* Premium, special - muted purple */
+
+/* Text Colors */
+--text-primary: #F9FAFB;      /* Main text - almost white */
+--text-secondary: #9CA3AF;    /* Secondary text - muted gray */
+--text-tertiary: #6B7280;     /* Disabled, placeholder */
+--text-code: #10B981;         /* Code, terminals - monospace green */
+
+/* Border Colors */
+--border-subtle: #1F2937;     /* Subtle dividers */
+--border-default: #374151;    /* Default borders */
+--border-focus: #10B981;      /* Focus states */
+
+/* Glow Effects (very subtle) */
+--glow-primary: rgba(16, 185, 129, 0.1);
+--glow-danger: rgba(239, 68, 68, 0.1);
+```
+
+**Typography**:
+```css
+/* Headings */
+--font-heading: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+--weight-heading: 600-700;
+
+/* Body */
+--font-body: 'Inter', 'SF Pro Text', system-ui, sans-serif;
+--weight-body: 400-500;
+
+/* Code/Technical */
+--font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+--weight-mono: 400-500;
+
+/* Size Scale (8pt grid) */
+--text-xs: 0.75rem;   /* 12px */
+--text-sm: 0.875rem;  /* 14px */
+--text-base: 1rem;    /* 16px */
+--text-lg: 1.125rem;  /* 18px */
+--text-xl: 1.25rem;   /* 20px */
+--text-2xl: 1.5rem;   /* 24px */
+--text-3xl: 1.875rem; /* 30px */
+--text-4xl: 2.25rem;  /* 36px */
+```
+
+**Spacing System** (8pt grid):
+```css
+--space-1: 0.25rem;  /* 4px */
+--space-2: 0.5rem;   /* 8px */
+--space-3: 0.75rem;  /* 12px */
+--space-4: 1rem;     /* 16px */
+--space-6: 1.5rem;   /* 24px */
+--space-8: 2rem;     /* 32px */
+--space-12: 3rem;    /* 48px */
+--space-16: 4rem;    /* 64px */
+```
+
+**Border Radius**:
+```css
+--radius-sm: 4px;     /* Small elements */
+--radius-md: 6px;     /* Buttons, inputs */
+--radius-lg: 8px;     /* Cards */
+--radius-xl: 12px;    /* Modals */
+--radius-full: 9999px; /* Pills, avatars */
+```
+
+**Component Library**:
+
+1. **Buttons**
+```css
+/* Primary Button - Minimal with subtle glow on hover */
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 20px var(--glow-primary);
+  transform: translateY(-1px);
+}
+
+/* Ghost Button - Border only */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+/* Danger Button */
+.btn-danger {
+  background: var(--accent-danger);
+  color: white;
+}
+```
+
+2. **Cards**
+```css
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: border-color 0.2s ease;
+}
+.card:hover {
+  border-color: var(--border-default);
+}
+
+/* Module Card - HTB style */
+.module-card {
+  position: relative;
+  overflow: hidden;
+}
+.module-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-primary);
+}
+```
+
+3. **Badges**
+```css
+/* Difficulty Badges - Muted colors */
+.badge-easy {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.badge-medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+.badge-hard {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+```
+
+4. **Progress Indicators**
+```css
+/* Linear Progress - Terminal style */
+.progress-bar {
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, 
+    var(--accent-primary), 
+    var(--accent-secondary)
+  );
+  box-shadow: 0 0 10px var(--glow-primary);
+  transition: width 0.3s ease;
+}
+```
+
+5. **Navigation**
+```css
+/* Top Navbar - Minimal, always visible */
+.navbar {
+  background: rgba(10, 14, 39, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  height: 64px;
+}
+
+/* Sidebar - Collapsible, icon-first */
+.sidebar {
+  width: 240px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+}
+.sidebar.collapsed {
+  width: 64px;
+}
+```
+
+6. **Terminal/Code Blocks**
+```css
+.terminal {
+  background: #0a0e27;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  color: var(--text-code);
+}
+.terminal::before {
+  content: '$ ';
+  color: var(--accent-primary);
+}
+
+/* Code Block */
+.code-block {
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--accent-primary);
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+```
+
+7. **Data Tables** (HTB style)
+```css
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table thead {
+  border-bottom: 1px solid var(--border-default);
+}
+.table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.table td {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.table tr:hover {
+  background: var(--bg-tertiary);
+}
+```
+
+8. **Modals**
+```css
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  max-width: 600px;
+  padding: var(--space-8);
+}
+```
+
+**Animations** (Subtle only):
+```css
+/* Smooth transitions */
+* {
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle glow pulse (for active elements) */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--glow-primary); }
+  50% { box-shadow: 0 0 20px var(--glow-primary); }
+}
+
+/* NO spinning loaders - use progress bars or subtle pulses */
+/* NO bouncing animations */
+/* NO scale transforms > 1.05 */
+```
+
+**Iconography**:
+- Use **Lucide Icons** atau **Phosphor Icons** (outline style)
+- Consistent stroke-width: 1.5-2px
+- Monochromatic (follow text color)
+- 16px, 20px, 24px sizes
+- NO colorful icon sets
+- NO emoji icons
+
+### 6.3 UI/UX Patterns (HTB/THM Inspired)
+
+**Dashboard Layout**:
+```
+┌─────────────────────────────────────────────────────┐
+│ [Logo] Search...        [Notifications] [Avatar]   │ ← Minimal top nav
+├─────────────────────────────────────────────────────┤
+│ ┌─────┐                                             │
+│ │ Nav │  ┌──────────────────────────────────────┐  │
+│ │ =   │  │ Stats Grid (3-4 cards wide)          │  │
+│ │ []  │  │ ┌───┐ ┌───┐ ┌───┐ ┌───┐             │  │
+│ │ []  │  │ │ # │ │ # │ │ # │ │ # │             │  │
+│ │ []  │  │ └───┘ └───┘ └───┘ └───┘             │  │
+│ │ []  │  └──────────────────────────────────────┘  │
+│ └─────┘                                             │
+│         ┌──────────────┐ ┌──────────────┐          │
+│         │ Active Chall │ │ Leaderboard │          │
+│         │              │ │             │          │
+│         └──────────────┘ └──────────────┘          │
+└─────────────────────────────────────────────────────┘
+```
+
+**Module Card Design** (HTB style):
+```
+┌─────────────────────────────────┐
+│ ║ [DIFFICULTY BADGE]            │ ← Colored left border
+│ ║                                │
+│ ║ Module Title                   │
+│ ║ Brief description...           │
+│ ║                                │
+│ ║ [=======75%=======>  ]         │ ← Progress bar
+│ ║                                │
+│ ║ 🎯 5/10 challenges  ⏱️ 2.5hrs  │ ← Minimal icons
+│ └─[Continue >]───────────────────┘
+```
+
+**Challenge Page Layout**:
+```
+┌─────────────────────────────────────────────────────┐
+│ < Back to Module                          [⚙️ Menu] │
+├─────────────────────────────────────────────────────┤
+│ [HARD] Challenge Name                    100 points │
+│                                                      │
+│ ┌──────────────────┐  ┌────────────────────────┐  │
+│ │ Description      │  │ Connection Info         │  │
+│ │ ...              │  │ IP: 10.10.10.123       │  │
+│ │                  │  │ Port: 8080              │  │
+│ │ [View Hints]     │  │                         │  │
+│ └──────────────────┘  │ [Spawn Instance]        │  │
+│                       │ Status: ● Offline        │  │
+│ ┌──────────────────┐  └────────────────────────┘  │
+│ │ Submit Flag      │                               │
+│ │ [____________]   │  ┌────────────────────────┐  │
+│ │ [Submit >]       │  │ Leaderboard (This Chall)│  │
+│ └──────────────────┘  │ 1. user1    2:34        │  │
+│                       │ 2. user2    3:12        │  │
+│                       └────────────────────────┘  │
+└─────────────────────────────────────────────────────┘
+```
+
+**Leaderboard Design** (Competitive feel):
+```
+┌──────────────────────────────────────────┐
+│ GLOBAL LEADERBOARD            [Filters]  │
+│ [All Time] [Monthly] [Weekly] [Category] │
+├──────────────────────────────────────────┤
+│ 🥇 1  [Avatar] username1    ▲ 15,234 pts│
+│ 🥈 2  [Avatar] username2    ▲ 14,891 pts│
+│ 🥉 3  [Avatar] username3    ▲ 13,567 pts│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│
+│    4  [Avatar] username4       12,334 pts│
+│    5  [Avatar] username5       11,892 pts│
+│  ...                                      │
+│   47  [Avatar] YOU         ▲    8,234 pts│ ← Highlighted
+│  ...                                      │
+└──────────────────────────────────────────┘
+```
+
+**Terminal/Lab Interface**:
+```
+┌─────────────────────────────────────────────────────┐
+│ Challenge: SQL Injection Basic   ⏱️ 01:23:45 ⬤ Active│
+├─────────────────────────────────────────────────────┤
+│ ┌─Objectives──────────────┐ ┌─Terminal──────────┐  │
+│ │ ☐ Find SQLi entry point │ │ root@kali:~$      │  │
+│ │ ☐ Extract database name │ │ _                 │  │
+│ │ ☐ Dump admin credentials│ │                   │  │
+│ └─────────────────────────┘ │                   │  │
+│ ┌─Notes───────────────────┐ │                   │  │
+│ │ My notes here...        │ │                   │  │
+│ │                         │ │                   │  │
+│ └─────────────────────────┘ └───────────────────┘  │
+│ [Terminate] [Extend] [Reset]                        │
+└─────────────────────────────────────────────────────┘
+```
+
+**Micro-interactions** (Subtle only):
+- Hover: Slight color change + 1px border glow
+- Click: 1px translateY down
+- Loading: Subtle progress bar, NO spinners
+- Success: Brief green glow flash
+- Error: Brief red border pulse
+- Notifications: Slide from top-right, auto-dismiss
+
+**Empty States**:
+```
+┌──────────────────────────┐
+│                          │
+│      [Icon]              │
+│                          │
+│   No challenges yet      │
+│   Start your first one   │
+│                          │
+│   [Browse Modules]       │
+│                          │
+└──────────────────────────┘
+```
+- Minimal text
+- Single CTA
+- Muted colors
+- NO illustrations
+
+**Loading States**:
+- Use skeleton screens (pulsing rectangles)
+- Progress bars with percentage
+- "Loading..." text in monospace
+- NO spinning circles
+- NO bouncing dots
+
+### 6.4 Responsive Design
+
+**Breakpoints**:
+```css
+--mobile: 640px;
+--tablet: 768px;
+--desktop: 1024px;
+--wide: 1280px;
+```
+
+**Mobile Behavior**:
+- Sidebar collapses to bottom tab bar
+- Cards stack vertically
+- Tables become card-based views
+- Terminal switches to full-screen mode
+- Gestures: swipe to navigate, pull to refresh
+
+### 6.5 Accessibility (Without compromising aesthetics)
+
+- Maintain WCAG AA contrast ratios
+- Keyboard navigation with visible focus states
+- Screen reader support for dynamic content
+- Reduced motion option for animations
+- Color-blind safe palette (test with filters)
+- Alt text for all images/icons
+
+### 6.6 Performance Guidelines
+
+- Initial load < 2s
+- Lazy load images and heavy components
+- Code splitting per route
+- Optimize fonts (subset, preload)
+- Compress images (WebP)
+- Use CDN for static assets
+- Cache aggressively
+
+### 6.7 Key User Flows
+
+#### First-Time User Flow
+```
+Landing Page → Register → Email Verification → 
+Welcome Tour (platform overview) → Skill Assessment (optional) → 
+Choose First Learning Path → Start First Module
+```
+
+#### Learning Flow
+```
+Dashboard → Browse Modules → Select Module → 
+Read Theory → Take Notes → Launch Lab → 
+Explore Environment → Find Vulnerability → 
+Submit Flag → Earn Points → View Leaderboard Update → 
+Next Challenge or Module
+```
+
+#### Challenge Solving Flow
+```
+Challenge Page → Read Description → Spawn Instance → 
+[Loop: Try Exploit → Failed → Use Hint → Try Again] → 
+Success → Submit Flag → View Write-up → 
+Share on Social → Move to Next Challenge
+```
+
+### 6.8 Content Writing Guidelines (Anti-AI Voice)
+
+**Tone of Voice**:
+- ✅ **Technical & Direct**: "Exploit the SSRF vulnerability to access internal services"
+- ❌ **Friendly AI**: "Let's learn about SSRF together! 🎉"
+
+- ✅ **Confident**: "This challenge requires understanding of JWT algorithms"
+- ❌ **Uncertain**: "This challenge might help you learn about JWT, hopefully!"
+
+- ✅ **Concise**: "Find the flag in /etc/passwd"
+- ❌ **Verbose**: "Your objective in this challenge is to navigate to the /etc/passwd file and retrieve the flag that has been placed there for you to find"
+
+**Writing Style**:
+```
+BAD (AI-like):
+"Welcome to our exciting learning journey! 🚀 Today, we're going 
+to explore the fascinating world of SQL Injection! Don't worry, 
+we'll take it step by step together. Remember, everyone learns 
+at their own pace, and that's totally okay!"
+
+GOOD (HTB-style):
+"SQL Injection basics. Exploit the vulnerable login form to bypass 
+authentication. No WAF. Direct injection works. Find the admin 
+credentials in the users table."
+```
+
+**Challenge Descriptions**:
+```
+BAD:
+"In this fun challenge, you'll learn about Cross-Site Scripting! 
+Try to inject a script and see what happens. Good luck! 😊"
+
+GOOD:
+"Stored XSS in comment field. CSP bypass required. Target: steal 
+admin session cookie. Input sanitization disabled. Flag in admin 
+panel."
+```
+
+**Instructional Content**:
+- Use bullet points sparingly
+- Short paragraphs (2-3 lines max)
+- Code examples > long explanations
+- Show, don't just tell
+- Assume reader has basic knowledge
+- Link to docs for deep dives
+
+**Forbidden Phrases**:
+- ❌ "Let's dive in!"
+- ❌ "Don't worry..."
+- ❌ "Congratulations! 🎉"
+- ❌ "You're doing great!"
+- ❌ "Let's explore together..."
+- ❌ "This is your journey..."
+- ❌ "Exciting opportunity to learn..."
+- ❌ "Take your time and enjoy..."
+
+**Allowed Phrases**:
+- ✅ "Objective: ..."
+- ✅ "Requirements: ..."
+- ✅ "Hint: Check the..."
+- ✅ "Resources: ..."
+- ✅ "Target: ..."
+- ✅ "Vulnerability: ..."
+
+**Error Messages**:
+```
+BAD: "Oops! Something went wrong. Don't worry, try again! 😊"
+GOOD: "Invalid flag. Check your payload."
+
+BAD: "Great try! You're almost there! 🌟"
+GOOD: "Incorrect. Hint: Focus on parameter injection."
+```
+
+**Success Messages**:
+```
+BAD: "Congratulations! You did it! Amazing work! 🎊"
+GOOD: "Flag accepted. +50 points."
+
+BAD: "Woohoo! Level up! You're now a Pro! 🚀"
+GOOD: "Rank up: Professional. [View stats]"
+```
+
+### 6.9 Key Pages/Screens
+
+1. **Landing Page**
+   - Hero section dengan value proposition
+   - Feature highlights
+   - Category overview
+   - Statistics (users, challenges solved, etc.)
+   - Testimonials
+   - CTA: Start Learning Free
+
+2. **Dashboard (Post-login)**
+   - Welcome message & user stats
+   - Active challenges & continue learning
+   - Progress overview (% completion per category)
+   - Leaderboard widget
+   - Recent achievements
+   - Recommended next modules
+   - Activity feed
+
+3. **Learning Paths Page**
+   - Grid/list of 4 main categories
+   - Progress indicator per category
+   - Difficulty level
+   - Estimated time to complete
+   - Number of modules & challenges
+   - CTA: Start or Continue
+
+4. **Module Detail Page**
+   - Module title & description
+   - Difficulty & estimated time
+   - Progress indicator
+   - Theory content (collapsible sections)
+   - List of challenges in module
+   - Resources & references
+   - Discussion forum link
+   - CTA: Launch Lab or Start Challenge
+
+5. **Challenge Page**
+   - Challenge title & description
+   - Difficulty & points
+   - Connection info (IP, port) when instance active
+   - Flag submission form
+   - Hint buttons (with point cost)
+   - Timer (time spent)
+   - Instance controls (spawn, extend, terminate)
+   - Embedded terminal (optional)
+   - Tabs: Description, Hints, Write-ups, Discussion
+
+6. **Lab Environment Page**
+   - Full-screen mode option
+   - Connection details (SSH, RDP, Web URL)
+   - Embedded terminal/browser
+   - Challenge objectives sidebar
+   - Notes panel
+   - Time remaining
+   - Instance controls
+
+7. **Profile Page**
+   - User info & avatar
+   - Stats: Total points, rank, challenges solved, streak
+   - Achievements & badges display
+   - Activity graph
+   - Recent activity feed
+   - Certificates
+   - Edit profile button
+
+8. **Leaderboard Page**
+   - Tabs: Global, Monthly, Weekly, By Category
+   - Top 10 highlighted
+   - User's position highlighted
+   - Filters: Time period, Category
+   - User search
+
+9. **Community/Forum Page**
+   - Recent posts
+   - Categories/tags filter
+   - Search functionality
+   - Create post button
+   - Trending topics
+   - Featured write-ups
+
+10. **Admin Dashboard**
+    - Overview metrics
+    - User management table
+    - Module/Challenge CRUD
+    - Instance monitoring
+    - Content moderation queue
+    - Analytics & reports
+
+---
+
+1. **Landing Page** (Minimal, not marketing-heavy)
+
+**Structure**:
+```
+Hero Section (Full viewport):
+┌─────────────────────────────────────────┐
+│                                         │
+│         GethukSec                       │
+│         Master OWASP Security           │
+│                                         │
+│         [Start Free] [View Labs]        │
+│                                         │
+│         ▼ Scroll for more               │
+└─────────────────────────────────────────┘
+
+Stats Bar (Minimal):
+Active Users: 1,234  |  Challenges: 120  |  Labs Running: 45
+
+Categories (Grid, 4 cards):
+┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+│ Web App  │ │ API Sec  │ │ Mobile   │ │ LLM Sec  │
+│ 10 mods  │ │ 10 mods  │ │ 10 mods  │ │ 10 mods  │
+└──────────┘ └──────────┘ └──────────┘ └──────────┘
+
+How It Works (3 steps, icon + text):
+1. Choose path → 2. Solve challenges → 3. Earn rank
+
+Footer (Clean):
+Links | Docs | Discord | GitHub
+```
+
+**NO:**
+- ❌ Testimonial sliders with photos
+- ❌ "Trusted by 10,000+ companies"
+- ❌ Feature comparison tables
+- ❌ Video auto-playing
+- ❌ Chat widget
+- ❌ Newsletter popup
+
+**YES:**
+- ✅ Dark theme default
+- ✅ Minimal animations (fade-in only)
+- ✅ Direct CTAs
+- ✅ Quick registration (email + password)
+- ✅ Demo challenge preview (optional)
+
+2. **Dashboard (Post-login)**
+
+**Layout**:
+```
+┌─Navbar─────────────────────────────────┐
+│ [Logo] [Search] [Notif] [Avatar]       │
+├─Sidebar─┬──────────────────────────────┤
+│ Home    │ ┌──Stats────────────────────┐│
+│ Modules │ │ Rank: 47 | Points: 8,234  ││
+│ Labs    │ │ Streak: 12 days           ││
+│ Leader  │ └───────────────────────────┘│
+│ Profile │                              │
+│         │ ┌──Active Challenges────────┐│
+│ [Admin] │ │ 1. SQL Injection (50%)    ││
+│         │ │ 2. SSRF Bypass (25%)      ││
+│         │ │ [View All]                ││
+│         │ └───────────────────────────┘│
+│         │                              │
+│         │ ┌──Learning Path Progress───┐│
+│         │ │ Web App: [=====>    ] 50% ││
+│         │ │ API Sec: [==>       ] 20% ││
+│         │ └───────────────────────────┘│
+│         │                              │
+│         │ ┌──Top 5 Leaderboard────────┐│
+│         │ │ 1. user1   15,234 pts     ││
+│         │ │ ...                       ││
+│         │ └───────────────────────────┘│
+└─────────┴──────────────────────────────┘
+```
+
+**NO marketing elements, NO empty states with illustrations**
+
+3. **Module Detail Page**
+
+```
+┌─────────────────────────────────────────┐
+│ < Back to Web App Path                  │
+├─────────────────────────────────────────┤
+│ [MEDIUM] SQL Injection Fundamentals     │
+│ Est. 2-3 hours | 5 challenges           │
+│                                         │
+│ [========40%=========>        ] 2/5     │
+│                                         │
+│ ┌─Theory─────────────────────────────┐ │
+│ │ ## What is SQL Injection?          │ │
+│ │                                    │ │
+│ │ SQL injection allows attacker to   │ │
+│ │ execute arbitrary SQL queries...   │ │
+│ │                                    │ │
+│ │ ### Common Vectors                 │ │
+│ │ - Authentication bypass            │ │
+│ │ - Data extraction                  │ │
+│ │                                    │ │
+│ │ [Code examples...]                 │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Challenges─────────────────────────┐ │
+│ │ 1. [✓] Basic Auth Bypass     20pts │ │
+│ │ 2. [✓] Union-based SQLi      30pts │ │
+│ │ 3. [ ] Blind SQLi            40pts │ │
+│ │ 4. [ ] Time-based SQLi       50pts │ │
+│ │ 5. [ ] WAF Bypass            60pts │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ [Continue to Challenge 3 >]            │
+└─────────────────────────────────────────┘
+```
+
+4. **Challenge Page** (Already shown in section 6.3)
+
+5. **Lab Environment Page** (Full screen mode)
+
+```
+┌─────────────────────────────────────────┐
+│ SQL Injection Basic | 01:23:45 | ⬤ Active│
+│ [Fullscreen] [Terminate] [Extend]       │
+├────────┬────────────────────────────────┤
+│Objectives│                              │
+│──────────│  ┌─Terminal──────────────┐  │
+│☐ Find   │  │ root@target:~$        │  │
+│☐ Extract│  │ _                     │  │
+│☐ Dump   │  │                       │  │
+│         │  │                       │  │
+│Notes    │  │                       │  │
+│─────────│  │                       │  │
+│...      │  │                       │  │
+│         │  └───────────────────────┘  │
+│         │                              │
+│         │  Connection: http://target/  │
+│         │  Credentials: demo/demo      │
+└─────────┴──────────────────────────────┘
+```
+
+6. **Profile Page** (Clean stats focus)
+
+```
+┌─────────────────────────────────────────┐
+│ [Avatar]  username                      │
+│           user@email.com                │
+│           Joined: Jan 2026              │
+│                                         │
+│ ┌─Stats──────────────────────────────┐ │
+│ │ Rank: #47 (Professional)           │ │
+│ │ Points: 8,234                      │ │
+│ │ Challenges Solved: 45/120          │ │
+│ │ Streak: 12 days                    │ │
+│ │ Average Solve Time: 45 min         │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Activity Graph────────────────────┐  │
+│ │ [Chart: Submissions over time]    │  │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Achievements───────────────────────┐ │
+│ │ [Badge] [Badge] [Badge] ...       │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Recent Activity────────────────────┐ │
+│ │ • Solved "SSRF Basics" 2hrs ago   │ │
+│ │ • Started "JWT Attacks" 1 day ago │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ [Edit Profile] [Settings]              │
+└─────────────────────────────────────────┘
+```
+
+7. **Leaderboard Page** (Already shown in section 6.3)
+
+8. **Community/Forum Page** (Minimal design)
+
+```
+┌─────────────────────────────────────────┐
+│ Forum           [Search] [New Post]     │
+├─────────────────────────────────────────┤
+│ [All] [Web] [API] [Mobile] [LLM]       │
+├─────────────────────────────────────────┤
+│ ┌─Post─────────────────────────────────┐│
+│ │ How to bypass WAF in challenge X?   ││
+│ │ by user1 • 2hrs ago • 5 replies     ││
+│ │ [web-app] [waf-bypass]              ││
+│ └─────────────────────────────────────┘│
+│                                         │
+│ ┌─Post─────────────────────────────────┐│
+│ │ Write-up: Advanced SSRF Techniques  ││
+│ │ by user2 • 1 day ago • ⬆ 23        ││
+│ │ [writeup] [ssrf]                    ││
+│ └─────────────────────────────────────┘│
+│                                         │
+│ [Load more...]                          │
+└─────────────────────────────────────────┘
+```
+
+9. **Settings Page**
+
+```
+┌─────────────────────────────────────────┐
+│ Settings                                │
+├─────────────────────────────────────────┤
+│ Profile                                 │
+│ ├─ Email                                │
+│ ├─ Username                             │
+│ └─ Avatar                               │
+│                                         │
+│ Security                                │
+│ ├─ Change Password                      │
+│ ├─ Two-Factor Auth [Enable]            │
+│ └─ Active Sessions                      │
+│                                         │
+│ Preferences                             │
+│ ├─ Theme: [Dark] Light                 │
+│ ├─ Notifications: [On] Off             │
+│ └─ Privacy: Public Profile [✓]         │
+│                                         │
+│ Subscription                            │
+│ ├─ Current Plan: Free                  │
+│ └─ [Upgrade to Premium]                │
+│                                         │
+│ Danger Zone                             │
+│ └─ [Delete Account]                    │
+└─────────────────────────────────────────┘
+```
+
+10. **Admin Dashboard** (Clean table-based)
+
+```
+┌─────────────────────────────────────────┐
+│ Admin Panel                             │
+├─────────────────────────────────────────┤
+│ [Users] [Modules] [Challenges] [Instances]│
+├─────────────────────────────────────────┤
+│ ┌─Users Table───────────────────────── ┐│
+│ │ ID | Username | Email | Role | Status││
+│ │─────────────────────────────────────│││
+│ │ 1  | user1    | ...   | User | ●    ││
+│ │ 2  | admin    | ...   | Admin| ●    ││
+│ │ ... [Edit] [Delete] [View]          ││
+│ └─────────────────────────────────────┘│
+│                                         │
+│ [Prev] Page 1 of 10 [Next]             │
+└─────────────────────────────────────────┘
+```
+
+### 6.10 Design Anti-Patterns (What NOT to do)
+
+**UI Anti-Patterns**:
+1. ❌ Gradient buttons everywhere
+2. ❌ Card shadows > 4px
+3. ❌ Rounded corners > 12px (except avatars)
+4. ❌ Multiple font families (max 2: sans + mono)
+5. ❌ Colorful illustrations/mascots
+6. ❌ Overly spacious layouts (wasted space)
+7. ❌ Center-aligned text in tables
+8. ❌ Tooltips that block content
+9. ❌ Auto-playing anything
+10. ❌ Popup notifications (use top-right toast)
+
+**Content Anti-Patterns**:
+1. ❌ Marketing speak in product
+2. ❌ Overly encouraging messages
+3. ❌ Emoji in technical content
+4. ❌ "You can do it!" motivational
+5. ❌ Long-form tutorial prose
+6. ❌ Click here" links (use descriptive)
+7. ❌ Fake testimonials
+8. ❌ Countdown timers (except real lab time)
+9. ❌ "Limited offer" pressure tactics
+10. ❌ Gamification overload (confetti, etc)
+
+**Interaction Anti-Patterns**:
+1. ❌ Forced registration modals
+2. ❌ Newsletter popups
+3. ❌ Chat widgets
+4. ❌ Social media share begging
+5. ❌ "Rate us" prompts
+6. ❌ Onboarding tours (make it intuitive)
+7. ❌ Confirmation dialogs for everything
+8. ❌ Multi-step forms when unnecessary
+9. ❌ Disabled paste in password fields
+10. ❌ CAPTCHA overuse
+
+### 6.11 Inspiration Moodboard (Visual References)
+
+**Direct Inspiration**:
+- HackTheBox Machines page
+- TryHackMe Room interface
+- GitHub Dark theme
+- VSCode interface
+- Vercel Dashboard
+- Linear App (command bar, tables)
+- Stripe Dashboard (data viz)
+
+**Color Scheme Inspiration**:
+- Matrix green on black
+- Cyberpunk 2077 UI (subtle elements)
+- Blade Runner 2049 (muted neons)
+- Terminal color schemes (Dracula, Nord)
+
+**Typography Inspiration**:
+- Tech documentation sites (MDN, DevDocs)
+- Hacker News (minimalist)
+- GitHub README rendering
+
+**Layout Inspiration**:
+- Terminal multiplexers (tmux, screen)
+- Code editors (split panes)
+- System monitoring tools (htop aesthetic)
+
+---
+
+## 7. Monetization Strategy
+
+### 7.1 Pricing Tiers
+
+#### Free Tier
+- Access to all learning content (theory)
+- Limited lab time: 10 hours/month
+- 3 active instances at a time
+- Basic challenges
+- Community access
+- Basic leaderboard
+
+#### Premium Tier ($15-20/month or Rp 250.000-300.000)
+- Unlimited lab time
+- 10 active instances
+- All challenges including advanced
+- Priority instance spawning
+- Downloadable VMs for offline practice
+- Ad-free experience
+- Access to exclusive write-ups
+- Direct messaging with users
+- Extended hints & solutions
+- Early access to new content
+- Certificates with verification
+- 1 streak freeze/month
+
+#### Enterprise Tier (Custom pricing)
+- All Premium features
+- Custom learning paths
+- Team management dashboard
+- Progress reporting for team members
+- Private instances
+- Custom challenges for company
+- SSO integration
+- Dedicated support
+- Bulk pricing for teams
+- Compliance reports
+
+### 7.2 Additional Revenue Streams
+
+- **One-time Course Purchases**: Bundle per category
+- **Certification Exams**: Paid proctored exams for official certification
+- **Corporate Training**: On-site or virtual training sessions
+- **Sponsored Challenges**: Companies sponsor challenges related to their tech stack
+- **Affiliate**: Tools, books, courses recommendation with affiliate links
+- **Job Board**: Premium job listings for cybersecurity positions
+
+---
+
+## 8. Content Creation Strategy
+
+### 8.1 Content Development Phases
+
+**Phase 1 - MVP (3-4 months)**
+- OWASP Web App Top 10 (2025): 10 modules, 30 challenges
+- Basic platform features (auth, labs, challenges, leaderboard)
+- Free tier only
+
+**Phase 2 - Expansion (2-3 months)**
+- OWASP API Security Top 10 (2023): 10 modules, 30 challenges
+- Premium tier launch
+- Community features (forum, write-ups)
+
+**Phase 3 - Advanced (2-3 months)**
+- OWASP Mobile Top 10 (2024): 10 modules, 30 challenges
+- Advanced challenges & CTF mode
+- Certification system
+
+**Phase 4 - Cutting Edge (2-3 months)**
+- OWASP LLM Top 10 (2025): 10 modules, 25 challenges
+- Enterprise tier
+- Team features
+
+### 8.2 Content Quality Guidelines
+
+**Per Module Requirements**:
+- 2000-3000 words theory content
+- At least 3 challenges (easy, medium, hard)
+- 1 hands-on lab environment
+- Real-world examples & case studies
+- References & further reading
+- Cheat sheet/quick reference
+- Remediation guide
+
+**Challenge Requirements**:
+- Clear objective & description
+- Realistic vulnerability scenario
+- Multiple solution paths (if applicable)
+- Difficulty rating justified
+- Estimated solve time
+- 2-3 hints available
+- Official write-up/solution
+- Tested by at least 2 beta testers
+
+### 8.3 Content Contributors
+
+- **In-house Team**: Core modules & platform
+- **Guest Experts**: Advanced challenges, specialized topics
+- **Community**: User-generated challenges (reviewed & curated)
+- **Partnerships**: Industry experts, universities, security companies
+
+---
+
+## 9. Marketing & Growth Strategy
+
+### 9.1 Launch Strategy
+
+**Pre-launch (2 months before)**:
+- Build landing page with email capture
+- Create social media presence (Twitter, LinkedIn, Instagram)
+- Reach out to cybersecurity influencers
+- Partner with local security communities
+- Beta testing program (100 users)
+
+**Launch**:
+- Product Hunt launch
+- Press release to tech media
+- Webinar: "Introducing GethukSec"
+- Launch discount: 3 months premium for price of 2
+- CTF competition with prizes
+
+**Post-launch**:
+- Weekly content releases
+- User testimonials & case studies
+- Referral program (invite 3 friends = 1 month premium)
+- Guest blog posts on security sites
+
+### 9.2 Marketing Channels
+
+- **Content Marketing**: Blog posts on cybersecurity topics, SEO optimization
+- **Social Media**: Twitter threads, LinkedIn articles, Instagram infographics
+- **YouTube**: Module previews, walkthrough videos, security tips
+- **Partnerships**: Universities, security communities, tech companies
+- **Events**: Sponsor security conferences, run workshops
+- **Paid Ads**: Google Ads, LinkedIn Ads (target: IT professionals, students)
+
+### 9.3 Community Building
+
+- Discord server untuk real-time discussion
+- Monthly virtual meetups
+- Annual GethukSec Conference
+- Bug bounty program untuk platform
+- Ambassador program (student ambassadors)
+- Open source contributions (share tools, scripts)
+
+---
+
+## 10. Analytics & Metrics
+
+### 10.1 Key Metrics to Track
+
+**User Metrics**:
+- Daily/Weekly/Monthly Active Users (DAU/WAU/MAU)
+- Registration rate & sources
+- User retention (1-day, 7-day, 30-day)
+- Churn rate
+- Conversion rate (free → premium)
+
+**Engagement Metrics**:
+- Average session duration
+- Challenges completed per user
+- Module completion rate
+- Lab spawn rate & duration
+- Forum posts & interactions
+- Write-up submissions
+
+**Learning Metrics**:
+- Average time to complete module
+- Success rate per challenge
+- Hint usage rate
+- Retry attempts per challenge
+- Skill progression over time
+
+**Business Metrics**:
+- Monthly Recurring Revenue (MRR)
+- Customer Acquisition Cost (CAC)
+- Lifetime Value (LTV)
+- CAC:LTV ratio
+- Revenue by tier
+
+**Technical Metrics**:
+- Platform uptime
+- Lab spawn time
+- API response times
+- Error rates
+- Resource utilization
+
+### 10.2 Analytics Tools
+
+- **Google Analytics**: Web traffic & behavior
+- **Mixpanel/Amplitude**: Product analytics & funnels
+- **Hotjar**: Heatmaps & session recordings
+- **Custom Dashboard**: Admin analytics built in-app
+- **Prometheus + Grafana**: Infrastructure monitoring
+
+---
+
+## 11. Risks & Mitigation
+
+### 11.1 Technical Risks
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| Instance abuse (crypto mining) | High | Medium | Resource limits, monitoring, automated detection |
+| Platform DDoS | High | Medium | CDN, rate limiting, DDoS protection (CloudFlare) |
+| Data breach | High | Low | Regular security audits, encryption, minimal data collection |
+| Scaling issues during peak | Medium | High | Auto-scaling, load testing, performance optimization |
+| Lab environment exploits escaping isolation | High | Low | Regular security patches, container hardening, network policies |
+
+### 11.2 Business Risks
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| Slow user adoption | High | Medium | Strong marketing, free tier, community building |
+| Low conversion to premium | Medium | Medium | Clear value proposition, trial period, feature gating |
+| High infrastructure costs | High | Medium | Efficient resource usage, tiered pricing, cost monitoring |
+| Content becomes outdated | Medium | High | Regular content updates, community contributions |
+| Competition from established platforms | Medium | High | Unique positioning (Indonesia, OWASP focus), quality content |
+
+### 11.3 Legal & Compliance Risks
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| User uses platform for illegal activities | High | Low | Terms of Service, activity monitoring, cooperation with authorities |
+| Copyright issues with content | Medium | Low | Original content, proper attribution, legal review |
+| Data privacy violations (GDPR, local laws) | High | Low | Privacy policy, user consent, data minimization, legal compliance |
+
+---
+
+## 12. Success Criteria & Launch Readiness
+
+### 12.1 MVP Launch Criteria (Go/No-Go)
+
+**Must Have**:
+- [x] User authentication & authorization working
+- [x] At least 10 complete modules (1 category) live
+- [x] Lab environment spawning & management functional
+- [x] Flag submission & validation working
+- [x] Points & leaderboard system implemented
+- [x] Basic user profile & dashboard
+- [x] Mobile responsive design
+- [x] Security testing completed (pentest)
+- [x] Performance testing passed (100 concurrent users)
+- [x] Documentation (user guide, FAQ)
+- [x] Terms of Service & Privacy Policy published
+- [x] Payment system integrated (for future premium)
+- [x] Monitoring & alerting set up
+
+**Nice to Have**:
+- [ ] Community forum
+- [ ] Write-up system
+- [ ] Advanced challenges
+- [ ] Certificates
+
+### 12.2 Post-Launch Success (3 Months)
+
+- 5,000+ registered users
+- 40% MAU
+- Average 3 challenges solved per active user
+- 95%+ platform uptime
+- < 5 second lab spawn time
+- Net Promoter Score (NPS) > 40
+- 100+ forum posts/week
+
+---
+
+## 13. Roadmap
+
+### Q1 2026: MVP Launch
+- Complete OWASP Web App Top 10 modules
+- Launch free tier
+- Basic platform features
+- Beta testing & refinement
+- Public launch
+
+### Q2 2026: Premium & API Security
+- Premium tier launch
+- OWASP API Security Top 10 modules
+- Community features (forum, write-ups)
+- Mobile app (optional)
+- Payment integration
+
+### Q3 2026: Mobile & Certification
+- OWASP Mobile Top 10 modules
+- Certification system
+- Advanced challenges & CTF mode
+- Team features (basic)
+- Partnership program
+
+### Q4 2026: AI Security & Enterprise
+- OWASP LLM Top 10 modules
+- Enterprise tier
+- Advanced team management
+- API for integrations
+- Year-end CTF competition
+
+### 2027 & Beyond
+- Additional categories (Cloud Security, IoT Security)
+- Advanced specializations
+- Proctored certification exams
+- Corporate training expansion
+- International markets
+
+---
+
+## 14. Team & Resources
+
+### 14.1 Required Team (Initial)
+
+**Core Team**:
+- 1 Product Manager
+- 2 Full-stack Engineers (Frontend + Backend)
+- 1 DevOps Engineer
+- 1-2 Content Creators/Security Researchers
+- 1 UI/UX Designer (part-time/contract)
+- 1 Community Manager (part-time initially)
+
+**Advisory**:
+- Security experts
+- Educational consultants
+- Business advisor
+
+### 14.2 Budget Estimate (MVP - 6 months)
+
+**Personnel** (Assuming Indonesia rates):
+- Engineers: $60,000 (3 engineers @ $20k/6 months)
+- Content Creators: $24,000 (2 creators @ $12k/6 months)
+- Designer: $6,000 (contract)
+- PM: $18,000
+- **Total**: ~$108,000
+
+**Infrastructure**:
+- Cloud hosting: $3,000 ($500/month)
+- Domain, CDN, services: $1,000
+- **Total**: ~$4,000
+
+**Marketing & Operations**:
+- Marketing budget: $10,000
+- Legal, accounting: $3,000
+- Tools, licenses: $2,000
+- **Total**: ~$15,000
+
+**Grand Total MVP**: ~$127,000 USD (~ Rp 2 miliar)
+
+---
+
+## 15. Appendix
+
+### 15.1 Glossary
+
+- **BOLA**: Broken Object Level Authorization
+- **BFLA**: Broken Function Level Authorization
+- **CTF**: Capture The Flag
+- **LLM**: Large Language Model
+- **OWASP**: Open Web Application Security Project
+- **SSRF**: Server-Side Request Forgery
+- **XSS**: Cross-Site Scripting
+
+### 15.2 References
+
+- OWASP API Security: https://owasp.org/API-Security/
+- OWASP Top 10: https://owasp.org/Top10/
+- OWASP LLM Top 10: https://genai.owasp.org/llm-top-10/
+- OWASP Mobile Top 10: https://owasp.org/www-project-mobile-top-10/
+- HackTheBox: https://hackthebox.com
+- TryHackMe: https://tryhackme.com
+
+### 15.3 Document History
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0 | 2025-12-30 | Product Team | Initial comprehensive PRD |
+
+---
+
+## Questions & Feedback
+
+For questions or suggestions regarding this PRD, please contact:
+- Product Team: [email]
+- Technical Questions: [email]
+
+**Document Status**: Ready for development handoff to Cursor)
+);
+
+-- Indexes
+CREATE INDEX idx_users_email ON users(email) WHERE deleted_at IS NULL;
+CREATE INDEX idx_users_username ON users(username) WHERE deleted_at IS NULL;
+CREATE INDEX idx_users_points ON users(points DESC) WHERE deleted_at IS NULL;
+CREATE INDEX idx_users_last_activity ON users(last_activity_at DESC);
+
+-- Categories
+CREATE TABLE categories (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  slug VARCHAR(50) UNIQUE NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  description TEXT,
+  icon VARCHAR(50),
+  color VARCHAR(7), -- Hex color
+  order_index INTEGER DEFAULT 0,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_categories_slug ON categories(slug);
+CREATE INDEX idx_categories_active ON categories(is_active, order_index);
+
+-- Modules
+CREATE TABLE modules (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  category_id UUID NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+  slug VARCHAR(100) UNIQUE NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  description TEXT,
+  difficulty VARCHAR(20) CHECK (difficulty IN ('easy', 'medium', 'hard', 'insane')),
+  estimated_minutes INTEGER DEFAULT 120,
+  order_index INTEGER DEFAULT 0,
+  
+  -- Content
+  theory_content TEXT, -- Markdown
+  objectives JSONB DEFAULT '[]'::jsonb,
+  prerequisites JSONB DEFAULT '[]'::jsonb, -- Array of module IDs
+  resources JSONB DEFAULT '[]'::jsonb, -- Links, references
+  
+  -- Metadata
+  is_published BOOLEAN DEFAULT FALSE,
+  author_id UUID REFERENCES users(id),
+  views INTEGER DEFAULT 0,
+  
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX idx_modules_category ON modules(category_id);
+CREATE INDEX idx_modules_slug ON modules(slug);
+CREATE INDEX idx_modules_difficulty ON modules(difficulty);
+CREATE INDEX idx_modules_published ON modules(is_published, order_index);
+
+-- Full-text search on modules
+CREATE INDEX idx_modules_search ON modules USING GIN(to_tsvector('english', title || ' ' || description));
+
+-- Challenges
+CREATE TABLE challenges (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  module_id UUID NOT NULL REFERENCES modules(id) ON DELETE CASCADE,
+  slug VARCHAR(100) UNIQUE NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  description TEXT NOT NULL,
+  difficulty VARCHAR(20) CHECK (difficulty IN ('easy', 'medium', 'hard', 'insane')),
+  points INTEGER NOT NULL,
+  
+  -- Lab config
+  docker_image VARCHAR(255),
+  docker_tag VARCHAR(50) DEFAULT 'latest',
+  port_mappings JSONB DEFAULT '[]'::jsonb, -- [{container: 80, host: 8080}]
+  environment_vars JSONB DEFAULT '{}'::jsonb,
+  startup_command TEXT,
+  memory_limit VARCHAR(10) DEFAULT '512m',
+  cpu_limit DECIMAL(3,2) DEFAULT 0.5,
+  
+  -- Challenge data
+  flag VARCHAR(255) NOT NULL, -- Encrypted at rest
+  hints JSONB DEFAULT '[]'::jsonb, -- [{text: "...", cost: 10}]
+  solution TEXT, -- Markdown walkthrough
+  
+  -- Stats
+  solves INTEGER DEFAULT 0,
+  attempts INTEGER DEFAULT 0,
+  avg_solve_time INTEGER, -- Seconds
+  first_blood_user_id UUID REFERENCES users(id),
+  first_blood_at TIMESTAMPTZ,
+  
+  order_index INTEGER DEFAULT 0,
+  is_active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX idx_challenges_module ON challenges(module_id);
+CREATE INDEX idx_challenges_slug ON challenges(slug);
+CREATE INDEX idx_challenges_difficulty ON challenges(difficulty);
+CREATE INDEX idx_challenges_active ON challenges(is_active, order_index);
+
+-- Encrypt flag column
+-- Use application-level encryption with AES-256-GCM
+
+-- User Progress
+CREATE TABLE user_module_progress (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  module_id UUID NOT NULL REFERENCES modules(id) ON DELETE CASCADE,
+  
+  status VARCHAR(20) DEFAULT 'not_started' 
+    CHECK (status IN ('not_started', 'in_progress', 'completed')),
+  
+  score INTEGER DEFAULT 0,
+  started_at TIMESTAMPTZ,
+  completed_at TIMESTAMPTZ,
+  last_accessed_at TIMESTAMPTZ DEFAULT NOW(),
+  
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  
+  UNIQUE(user_id, module_id)
+);
+
+CREATE INDEX idx_user_module_progress_user ON user_module_progress(user_id);
+CREATE INDEX idx_user_module_progress_module ON user_module_progress(module_id);
+CREATE INDEX idx_user_module_progress_status ON user_module_progress(status);
+
+-- User Challenge Attempts
+CREATE TABLE user_challenge_attempts (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  challenge_id UUID NOT NULL REFERENCES challenges(id) ON DELETE CASCADE,
+  
+  solved BOOLEAN DEFAULT FALSE,
+  submitted_flag VARCHAR(255),
+  is_correct BOOLEAN,
+  hints_used INTEGER DEFAULT 0,
+  hint_cost INTEGER DEFAULT 0, -- Total points spent on hints
+  
+  time_taken INTEGER, -- Seconds (only set when solved)
+  solved_at TIMESTAMPTZ,
+  
+  -- Metadata
+  ip_address INET,
+  user_agent TEXT,
+  
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX idx_attempts_user ON user_challenge_attempts(user_id, created_at DESC);
+CREATE INDEX idx_attempts_challenge ON user_challenge_attempts(challenge_id);
+CREATE INDEX idx_attempts_solved ON user_challenge_attempts(solved);
+CREATE UNIQUE INDEX idx_attempts_user_challenge_solved 
+  ON user_challenge_attempts(user_id, challenge_id) 
+  WHERE solved = TRUE;
+
+-- Lab Instances
+CREATE TABLE lab_instances (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  challenge_id UUID NOT NULL REFERENCES challenges(id) ON DELETE CASCADE,
+  
+  container_id VARCHAR(255) UNIQUE NOT NULL,
+  container_name VARCHAR(255),
+  status VARCHAR(20) DEFAULT 'starting' 
+    CHECK (status IN ('starting', 'running', 'stopping', 'stopped', 'error')),
+  
+  -- Connection info
+  ip_address INET,
+  ports JSONB, -- {80: 31234, 443: 31235}
+  access_url TEXT,
+  
+  -- Lifecycle
+  started_at TIMESTAMPTZ DEFAULT NOW(),
+  expires_at TIMESTAMPTZ NOT NULL,
+  terminated_at TIMESTAMPTZ,
+  
+  -- Resource usage
+  cpu_usage DECIMAL(5,2), -- Percentage
+  memory_usage BIGINT, -- Bytes
+  
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Indexes
+CREATE INDEX idx_instances_user ON lab_instances(user_id);
+CREATE INDEX idx_instances_challenge ON lab_instances(challenge_id);
+CREATE INDEX idx_instances_status ON lab_instances(status);
+CREATE INDEX idx_instances_expires ON lab_instances(expires_at) 
+  WHERE status IN ('running', 'starting');
+
+-- Leaderboard (Materialized View for Performance)
+CREATE MATERIALIZED VIEW leaderboard AS
+SELECT 
+  u.id,
+  u.username,
+  u.avatar_url,
+  u.points,
+  ROW_NUMBER() OVER (ORDER BY u.points DESC, u.created_at ASC) as rank,
+  COUNT(DISTINCT uca.challenge_id) as challenges_solved,
+  u.streak_count,
+  u.last_activity_at
+FROM users u
+LEFT JOIN user_challenge_attempts uca ON u.id = uca.user_id AND uca.solved = TRUE
+WHERE u.deleted_at IS NULL
+GROUP BY u.id, u.username, u.avatar_url, u.points, u.streak_count, u.last_activity_at
+ORDER BY u.points DESC, u.created_at ASC;
+
+-- Refresh leaderboard every 5 minutes
+CREATE UNIQUE INDEX ON leaderboard(id);
+
+-- Achievements/Badges
+CREATE TABLE achievements (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  slug VARCHAR(50) UNIQUE NOT NULL,
+  title VARCHAR(100) NOT NULL,
+  description TEXT,
+  icon VARCHAR(50),
+  type VARCHAR(20) CHECK (type IN ('category', 'skill', 'special', 'milestone')),
+  
+  -- Unlock criteria (JSONB for flexibility)
+  criteria JSONB NOT NULL, -- {type: "solve_count", count: 10, category: "web"}
+  
+  points_reward INTEGER DEFAULT 0,
+  is_hidden BOOLEAN DEFAULT FALSE, -- Secret achievements
+  rarity VARCHAR(20) DEFAULT 'common' 
+    CHECK (rarity IN ('common', 'rare', 'epic', 'legendary')),
+  
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_achievements_slug ON achievements(slug);
+CREATE INDEX idx_achievements_type ON achievements(type);
+
+-- User Achievements
+CREATE TABLE user_achievements (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  achievement_id UUID NOT NULL REFERENCES achievements(id) ON DELETE CASCADE,
+  
+  unlocked_at TIMESTAMPTZ DEFAULT NOW(),
+  
+  UNIQUE(user_id, achievement_id)
+);
+
+CREATE INDEX idx_user_achievements_user ON user_achievements(user_id);
+CREATE INDEX idx_user_achievements_unlocked ON user_achievements(unlocked_at DESC);
+
+-- Posts/Forum
+CREATE TABLE posts (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  module_id UUID REFERENCES modules(id) ON DELETE SET NULL,
+  challenge_id UUID REFERENCES challenges(id) ON DELETE SET NULL,
+  
+  type VARCHAR(20) DEFAULT 'discussion' 
+    CHECK (type IN ('discussion', 'writeup', 'question', 'announcement')),
+  
+  title VARCHAR(200) NOT NULL,
+  content TEXT NOT NULL, -- Markdown
+  tags TEXT[], -- Array of tags
+  
+  -- Engagement
+  upvotes INTEGER DEFAULT 0,
+  downvotes INTEGER DEFAULT 0,
+  views INTEGER DEFAULT 0,
+  
+  -- Status
+  is_pinned BOOLEAN DEFAULT FALSE,
+  is_locked BOOLEAN DEFAULT FALSE,
+  is_deleted BOOLEAN DEFAULT FALSE,
+  
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_posts_user ON posts(user_id);
+CREATE INDEX idx_posts_type ON posts(type);
+CREATE INDEX idx_posts_tags ON posts USING GIN(tags);
+CREATE INDEX idx_posts_created ON posts(created_at DESC);
+CREATE INDEX idx_posts_score ON posts((upvotes - downvotes) DESC);
+
+-- Full-text search
+CREATE INDEX idx_posts_search ON posts USING GIN(to_tsvector('english', title || ' ' || content));
+
+-- Comments (nested structure)
+CREATE TABLE comments (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  post_id UUID NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  parent_id UUID REFERENCES comments(id) ON DELETE CASCADE, -- For nested replies
+  
+  content TEXT NOT NULL,
+  
+  upvotes INTEGER DEFAULT 0,
+  downvotes INTEGER DEFAULT 0,
+  
+  is_deleted BOOLEAN DEFAULT FALSE,
+  
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_comments_post ON comments(post_id, created_at);
+CREATE INDEX idx_comments_user ON comments(user_id);
+CREATE INDEX idx_comments_parent ON comments(parent_id);
+
+-- Certificates
+CREATE TABLE certificates (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category_id UUID NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+  
+  verification_code VARCHAR(32) UNIQUE NOT NULL DEFAULT gen_random_uuid()::text,
+  certificate_url TEXT,
+  
+  issued_at TIMESTAMPTZ DEFAULT NOW(),
+  
+  UNIQUE(user_id, category_id)
+);
+
+CREATE INDEX idx_certificates_user ON certificates(user_id);
+CREATE INDEX idx_certificates_verification ON certificates(verification_code);
+
+-- Sessions (for authentication)
+CREATE TABLE sessions (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  
+  token VARCHAR(255) UNIQUE NOT NULL,
+  ip_address INET,
+  user_agent TEXT,
+  
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  last_activity_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_sessions_user ON sessions(user_id);
+CREATE INDEX idx_sessions_token ON sessions(token);
+CREATE INDEX idx_sessions_expires ON sessions(expires_at);
+
+-- Audit logs
+CREATE TABLE audit_logs (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  
+  action VARCHAR(50) NOT NULL, -- 'login', 'flag_submit', 'instance_spawn'
+  entity_type VARCHAR(50), -- 'challenge', 'module', 'user'
+  entity_id UUID,
+  
+  details JSONB,
+  
+  ip_address INET,
+  user_agent TEXT,
+  
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_audit_logs_user ON audit_logs(user_id, created_at DESC);
+CREATE INDEX idx_audit_logs_action ON audit_logs(action);
+CREATE INDEX idx_audit_logs_created ON audit_logs(created_at DESC);
+
+-- Partitioning for audit logs (by month)
+-- This improves query performance for large datasets
+-- Would be set up with partition management
+
+-- Triggers for updated_at
+CREATE OR REPLACE FUNCTION update_updated_at()
+RETURNS TRIGGER AS $
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$ LANGUAGE plpgsql;
+
+CREATE TRIGGER users_updated_at BEFORE UPDATE ON users
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+CREATE TRIGGER modules_updated_at BEFORE UPDATE ON modules
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+CREATE TRIGGER challenges_updated_at BEFORE UPDATE ON challenges
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+-- Row-Level Security (RLS) Examples
+ALTER TABLE user_module_progress ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_challenge_attempts ENABLE ROW LEVEL SECURITY;
+
+-- Users can only see their own progress
+CREATE POLICY user_own_progress ON user_module_progress
+  FOR ALL TO authenticated
+  USING (user_id = current_setting('app.user_id')::uuid);
+
+-- Analytics/Metrics Views
+CREATE VIEW challenge_stats AS
+SELECT 
+  c.id,
+  c.title,
+  c.difficulty,
+  c.solves,
+  c.attempts,
+  CASE WHEN c.attempts > 0 THEN (c.solves::float / c.attempts * 100) ELSE 0 END as success_rate,
+  c.avg_solve_time
+FROM challenges c
+WHERE c.is_active = TRUE;
+```
+
+**Redis Schema** (Key-Value patterns):
+
+```typescript
+// Redis key patterns (with TTL)
+
+// Rate limiting
+`ratelimit:${ip}:${endpoint}` → count (TTL: window)
+
+// Session cache
+`session:${token}` → user object (TTL: 30 days)
+
+// Challenge flag cache
+`flag:${challengeId}` → encrypted flag (TTL: indefinite)
+
+// User stats cache
+`user:${userId}:stats` → {points, rank, solves} (TTL: 5 min)
+
+// Leaderboard cache (sorted set)
+`leaderboard:global` → {userId: score} (Refresh: 5 min)
+`leaderboard:weekly` → {userId: score} (Refresh: hourly)
+
+// Active instances
+`instance:${instanceId}` → {userId, challengeId, expiresAt} (TTL: 2 hours)
+
+// Queue for async jobs
+`bull:instances:*` → job data (BullMQ manages TTL)
+
+// Cache invalidation tags
+`cache:user:${userId}` → tag for invalidating user caches
+```
+
+### 5.3 API Endpoints (Key Routes)
+
+```
+Auth:
+POST   /api/auth/register
+POST   /api/auth/login
+POST   /api/auth/logout
+GET    /api/auth/me
+POST   /api/auth/forgot-password
+
+Modules:
+GET    /api/modules
+GET    /api/modules/:id
+GET    /api/modules/:id/challenges
+POST   /api/modules/:id/start
+
+Challenges:
+GET    /api/challenges/:id
+POST   /api/challenges/:id/submit-flag
+POST   /api/challenges/:id/request-hint
+
+Labs:
+POST   /api/labs/spawn
+DELETE /api/labs/:instanceId/terminate
+GET    /api/labs/:instanceId/status
+POST   /api/labs/:instanceId/extend
+
+Leaderboard:
+GET    /api/leaderboard/global
+GET    /api/leaderboard/category/:category
+
+User:
+GET    /api/users/:id/profile
+GET    /api/users/:id/progress
+GET    /api/users/:id/achievements
+PATCH  /api/users/me/profile
+
+Community:
+GET    /api/posts
+POST   /api/posts
+GET    /api/posts/:id
+POST   /api/posts/:id/vote
+```
+
+### 5.4 Security Considerations
+
+**Platform Security**:
+- Input validation & sanitization (prevent XSS, SQL injection)
+- Rate limiting on all endpoints
+- CORS policy
+- CSP headers
+- Secure session management
+- Regular security audits & penetration testing
+
+**Lab Security**:
+- Network isolation between instances
+- Resource limits (CPU, memory, disk)
+- No outbound internet access from labs (unless required)
+- Monitoring for abuse/crypto mining
+- Regular image scanning for vulnerabilities
+- Automated cleanup of old instances
+
+---
+
+## 6. Design & User Experience
+
+### 6.1 Design Philosophy & Principles
+
+**CRITICAL: Anti-Mainstream AI Design Guidelines**
+
+Platform ini harus terasa seperti tool profesional untuk security researchers, BUKAN seperti aplikasi AI/SaaS generik. Prioritaskan fungsionalitas, minimalism, dan estetika hacker culture.
+
+#### Design Principles
+
+**DO's** ✅:
+- **Dark-first design** dengan subtle accents (inspired by terminal/IDE)
+- **Minimalist & functional** - setiap elemen punya purpose
+- **Typography-focused** - let the content breathe, minimal decorative elements
+- **Subtle animations** - smooth micro-interactions, nothing flashy
+- **Grid-based layouts** - clean, structured, professional
+- **Monospace elements** - untuk code, IPs, flags, technical data
+- **Muted color palette** - dark backgrounds dengan accent colors yang understated
+- **Terminal aesthetics** - glowing text effects, scanlines (subtle), matrix-style elements
+- **Data visualization** - charts dan graphs yang clean dan informative
+- **Glassmorphism** (very subtle) - untuk cards/modals, bukan overused
+- **Cyber-punk touches** - tapi jangan berlebihan, keep it classy
+
+**DON'Ts** ❌:
+- ❌ **NO gradient backgrounds everywhere** (HTB/THM tidak pakai gradient berlebihan)
+- ❌ **NO 3D illustrations or mascots** (tidak perlu friendly characters)
+- ❌ **NO rounded corners overload** (use sharp edges, calculated border-radius)
+- ❌ **NO colorful badges/pills everywhere** (muted colors only)
+- ❌ **NO "bubbly" SaaS feel** (Notion, Linear style - terlalu soft)
+- ❌ **NO excessive shadows/depth** (flat-ish design preferred)
+- ❌ **NO motivational quotes/gambar inspiratif** (kita bukan self-help app)
+- ❌ **NO ChatGPT-style chat bubbles** (kalau ada chat, make it minimal)
+- ❌ **NO "friendly" onboarding mascots** (no clippy-style assistants)
+- ❌ **NO glossy buttons** (flat or subtle gradients only)
+- ❌ **NO rainbow color schemes** (stick to 2-3 main colors)
+- ❌ **NO auto-playing videos/animations** on landing
+- ❌ **NO popup modals untuk everything** (use inline interactions)
+- ❌ **NO excessive whitespace** (efficient use of space)
+- ❌ **NO emoji overuse** 🚫 (rare and purposeful only)
+
+#### Visual References (Inspiration)
+
+**Primary Inspiration**:
+1. **HackTheBox** (hackthebox.com)
+   - Dark green accents (#9FEF00)
+   - Grid-based dashboard
+   - Minimal card designs
+   - Terminal-inspired UI
+   - Clean data tables
+   - Subtle glowing effects
+
+2. **TryHackMe** (tryhackme.com)
+   - Red accent (#E2445C)
+   - Room-based navigation
+   - Progress tracking UI
+   - Clean badges
+   - Dark navy backgrounds
+   - Organized learning paths
+
+3. **HackSmarter** (hacksmarter.tech)
+   - Purple/blue accents
+   - Gamification done right
+   - Clean leaderboards
+   - Minimal card UI
+
+**Secondary Inspiration** (for specific elements):
+- **GitHub Dark Theme**: Code blocks, file trees
+- **VSCode Dark+**: Editor aesthetics
+- **Vercel Dashboard**: Clean tables, status indicators
+- **Linear App**: Keyboard-first navigation, command palette
+- **Stripe Dashboard**: Data visualization, clean charts
+- **Terminal emulators**: Hyper, iTerm2 (color schemes)
+
+### 6.2 Design System
+
+**Color Palette** (Based on gethuksec.id + HTB/THM style):
+
+```css
+/* Background Colors */
+--bg-primary: #0a0e27;        /* Deep dark blue/black */
+--bg-secondary: #141B2D;      /* Card backgrounds */
+--bg-tertiary: #1E293B;       /* Hover states */
+--bg-elevated: #1F2937;       /* Modals, dropdowns */
+
+/* Accent Colors (MUST be muted) */
+--accent-primary: #10B981;    /* Success, completed - muted green */
+--accent-secondary: #3B82F6;  /* Info, links - muted blue */
+--accent-danger: #EF4444;     /* Errors, critical - muted red */
+--accent-warning: #F59E0B;    /* Warnings - muted orange */
+--accent-special: #8B5CF6;    /* Premium, special - muted purple */
+
+/* Text Colors */
+--text-primary: #F9FAFB;      /* Main text - almost white */
+--text-secondary: #9CA3AF;    /* Secondary text - muted gray */
+--text-tertiary: #6B7280;     /* Disabled, placeholder */
+--text-code: #10B981;         /* Code, terminals - monospace green */
+
+/* Border Colors */
+--border-subtle: #1F2937;     /* Subtle dividers */
+--border-default: #374151;    /* Default borders */
+--border-focus: #10B981;      /* Focus states */
+
+/* Glow Effects (very subtle) */
+--glow-primary: rgba(16, 185, 129, 0.1);
+--glow-danger: rgba(239, 68, 68, 0.1);
+```
+
+**Typography**:
+```css
+/* Headings */
+--font-heading: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+--weight-heading: 600-700;
+
+/* Body */
+--font-body: 'Inter', 'SF Pro Text', system-ui, sans-serif;
+--weight-body: 400-500;
+
+/* Code/Technical */
+--font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+--weight-mono: 400-500;
+
+/* Size Scale (8pt grid) */
+--text-xs: 0.75rem;   /* 12px */
+--text-sm: 0.875rem;  /* 14px */
+--text-base: 1rem;    /* 16px */
+--text-lg: 1.125rem;  /* 18px */
+--text-xl: 1.25rem;   /* 20px */
+--text-2xl: 1.5rem;   /* 24px */
+--text-3xl: 1.875rem; /* 30px */
+--text-4xl: 2.25rem;  /* 36px */
+```
+
+**Spacing System** (8pt grid):
+```css
+--space-1: 0.25rem;  /* 4px */
+--space-2: 0.5rem;   /* 8px */
+--space-3: 0.75rem;  /* 12px */
+--space-4: 1rem;     /* 16px */
+--space-6: 1.5rem;   /* 24px */
+--space-8: 2rem;     /* 32px */
+--space-12: 3rem;    /* 48px */
+--space-16: 4rem;    /* 64px */
+```
+
+**Border Radius**:
+```css
+--radius-sm: 4px;     /* Small elements */
+--radius-md: 6px;     /* Buttons, inputs */
+--radius-lg: 8px;     /* Cards */
+--radius-xl: 12px;    /* Modals */
+--radius-full: 9999px; /* Pills, avatars */
+```
+
+**Component Library**:
+
+1. **Buttons**
+```css
+/* Primary Button - Minimal with subtle glow on hover */
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 20px var(--glow-primary);
+  transform: translateY(-1px);
+}
+
+/* Ghost Button - Border only */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+}
+
+/* Danger Button */
+.btn-danger {
+  background: var(--accent-danger);
+  color: white;
+}
+```
+
+2. **Cards**
+```css
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: border-color 0.2s ease;
+}
+.card:hover {
+  border-color: var(--border-default);
+}
+
+/* Module Card - HTB style */
+.module-card {
+  position: relative;
+  overflow: hidden;
+}
+.module-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-primary);
+}
+```
+
+3. **Badges**
+```css
+/* Difficulty Badges - Muted colors */
+.badge-easy {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.badge-medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+.badge-hard {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+```
+
+4. **Progress Indicators**
+```css
+/* Linear Progress - Terminal style */
+.progress-bar {
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, 
+    var(--accent-primary), 
+    var(--accent-secondary)
+  );
+  box-shadow: 0 0 10px var(--glow-primary);
+  transition: width 0.3s ease;
+}
+```
+
+5. **Navigation**
+```css
+/* Top Navbar - Minimal, always visible */
+.navbar {
+  background: rgba(10, 14, 39, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  height: 64px;
+}
+
+/* Sidebar - Collapsible, icon-first */
+.sidebar {
+  width: 240px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+}
+.sidebar.collapsed {
+  width: 64px;
+}
+```
+
+6. **Terminal/Code Blocks**
+```css
+.terminal {
+  background: #0a0e27;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  color: var(--text-code);
+}
+.terminal::before {
+  content: '$ ';
+  color: var(--accent-primary);
+}
+
+/* Code Block */
+.code-block {
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--accent-primary);
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+```
+
+7. **Data Tables** (HTB style)
+```css
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.table thead {
+  border-bottom: 1px solid var(--border-default);
+}
+.table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.table td {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.table tr:hover {
+  background: var(--bg-tertiary);
+}
+```
+
+8. **Modals**
+```css
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  max-width: 600px;
+  padding: var(--space-8);
+}
+```
+
+**Animations** (Subtle only):
+```css
+/* Smooth transitions */
+* {
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle glow pulse (for active elements) */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--glow-primary); }
+  50% { box-shadow: 0 0 20px var(--glow-primary); }
+}
+
+/* NO spinning loaders - use progress bars or subtle pulses */
+/* NO bouncing animations */
+/* NO scale transforms > 1.05 */
+```
+
+**Iconography**:
+- Use **Lucide Icons** atau **Phosphor Icons** (outline style)
+- Consistent stroke-width: 1.5-2px
+- Monochromatic (follow text color)
+- 16px, 20px, 24px sizes
+- NO colorful icon sets
+- NO emoji icons
+
+### 6.3 UI/UX Patterns (HTB/THM Inspired)
+
+**Dashboard Layout**:
+```
+┌─────────────────────────────────────────────────────┐
+│ [Logo] Search...        [Notifications] [Avatar]   │ ← Minimal top nav
+├─────────────────────────────────────────────────────┤
+│ ┌─────┐                                             │
+│ │ Nav │  ┌──────────────────────────────────────┐  │
+│ │ =   │  │ Stats Grid (3-4 cards wide)          │  │
+│ │ []  │  │ ┌───┐ ┌───┐ ┌───┐ ┌───┐             │  │
+│ │ []  │  │ │ # │ │ # │ │ # │ │ # │             │  │
+│ │ []  │  │ └───┘ └───┘ └───┘ └───┘             │  │
+│ │ []  │  └──────────────────────────────────────┘  │
+│ └─────┘                                             │
+│         ┌──────────────┐ ┌──────────────┐          │
+│         │ Active Chall │ │ Leaderboard │          │
+│         │              │ │             │          │
+│         └──────────────┘ └──────────────┘          │
+└─────────────────────────────────────────────────────┘
+```
+
+**Module Card Design** (HTB style):
+```
+┌─────────────────────────────────┐
+│ ║ [DIFFICULTY BADGE]            │ ← Colored left border
+│ ║                                │
+│ ║ Module Title                   │
+│ ║ Brief description...           │
+│ ║                                │
+│ ║ [=======75%=======>  ]         │ ← Progress bar
+│ ║                                │
+│ ║ 🎯 5/10 challenges  ⏱️ 2.5hrs  │ ← Minimal icons
+│ └─[Continue >]───────────────────┘
+```
+
+**Challenge Page Layout**:
+```
+┌─────────────────────────────────────────────────────┐
+│ < Back to Module                          [⚙️ Menu] │
+├─────────────────────────────────────────────────────┤
+│ [HARD] Challenge Name                    100 points │
+│                                                      │
+│ ┌──────────────────┐  ┌────────────────────────┐  │
+│ │ Description      │  │ Connection Info         │  │
+│ │ ...              │  │ IP: 10.10.10.123       │  │
+│ │                  │  │ Port: 8080              │  │
+│ │ [View Hints]     │  │                         │  │
+│ └──────────────────┘  │ [Spawn Instance]        │  │
+│                       │ Status: ● Offline        │  │
+│ ┌──────────────────┐  └────────────────────────┘  │
+│ │ Submit Flag      │                               │
+│ │ [____________]   │  ┌────────────────────────┐  │
+│ │ [Submit >]       │  │ Leaderboard (This Chall)│  │
+│ └──────────────────┘  │ 1. user1    2:34        │  │
+│                       │ 2. user2    3:12        │  │
+│                       └────────────────────────┘  │
+└─────────────────────────────────────────────────────┘
+```
+
+**Leaderboard Design** (Competitive feel):
+```
+┌──────────────────────────────────────────┐
+│ GLOBAL LEADERBOARD            [Filters]  │
+│ [All Time] [Monthly] [Weekly] [Category] │
+├──────────────────────────────────────────┤
+│ 🥇 1  [Avatar] username1    ▲ 15,234 pts│
+│ 🥈 2  [Avatar] username2    ▲ 14,891 pts│
+│ 🥉 3  [Avatar] username3    ▲ 13,567 pts│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━│
+│    4  [Avatar] username4       12,334 pts│
+│    5  [Avatar] username5       11,892 pts│
+│  ...                                      │
+│   47  [Avatar] YOU         ▲    8,234 pts│ ← Highlighted
+│  ...                                      │
+└──────────────────────────────────────────┘
+```
+
+**Terminal/Lab Interface**:
+```
+┌─────────────────────────────────────────────────────┐
+│ Challenge: SQL Injection Basic   ⏱️ 01:23:45 ⬤ Active│
+├─────────────────────────────────────────────────────┤
+│ ┌─Objectives──────────────┐ ┌─Terminal──────────┐  │
+│ │ ☐ Find SQLi entry point │ │ root@kali:~$      │  │
+│ │ ☐ Extract database name │ │ _                 │  │
+│ │ ☐ Dump admin credentials│ │                   │  │
+│ └─────────────────────────┘ │                   │  │
+│ ┌─Notes───────────────────┐ │                   │  │
+│ │ My notes here...        │ │                   │  │
+│ │                         │ │                   │  │
+│ └─────────────────────────┘ └───────────────────┘  │
+│ [Terminate] [Extend] [Reset]                        │
+└─────────────────────────────────────────────────────┘
+```
+
+**Micro-interactions** (Subtle only):
+- Hover: Slight color change + 1px border glow
+- Click: 1px translateY down
+- Loading: Subtle progress bar, NO spinners
+- Success: Brief green glow flash
+- Error: Brief red border pulse
+- Notifications: Slide from top-right, auto-dismiss
+
+**Empty States**:
+```
+┌──────────────────────────┐
+│                          │
+│      [Icon]              │
+│                          │
+│   No challenges yet      │
+│   Start your first one   │
+│                          │
+│   [Browse Modules]       │
+│                          │
+└──────────────────────────┘
+```
+- Minimal text
+- Single CTA
+- Muted colors
+- NO illustrations
+
+**Loading States**:
+- Use skeleton screens (pulsing rectangles)
+- Progress bars with percentage
+- "Loading..." text in monospace
+- NO spinning circles
+- NO bouncing dots
+
+### 6.4 Responsive Design
+
+**Breakpoints**:
+```css
+--mobile: 640px;
+--tablet: 768px;
+--desktop: 1024px;
+--wide: 1280px;
+```
+
+**Mobile Behavior**:
+- Sidebar collapses to bottom tab bar
+- Cards stack vertically
+- Tables become card-based views
+- Terminal switches to full-screen mode
+- Gestures: swipe to navigate, pull to refresh
+
+### 6.5 Accessibility (Without compromising aesthetics)
+
+- Maintain WCAG AA contrast ratios
+- Keyboard navigation with visible focus states
+- Screen reader support for dynamic content
+- Reduced motion option for animations
+- Color-blind safe palette (test with filters)
+- Alt text for all images/icons
+
+### 6.6 Performance Guidelines
+
+- Initial load < 2s
+- Lazy load images and heavy components
+- Code splitting per route
+- Optimize fonts (subset, preload)
+- Compress images (WebP)
+- Use CDN for static assets
+- Cache aggressively
+
+### 6.7 Key User Flows
+
+#### First-Time User Flow
+```
+Landing Page → Register → Email Verification → 
+Welcome Tour (platform overview) → Skill Assessment (optional) → 
+Choose First Learning Path → Start First Module
+```
+
+#### Learning Flow
+```
+Dashboard → Browse Modules → Select Module → 
+Read Theory → Take Notes → Launch Lab → 
+Explore Environment → Find Vulnerability → 
+Submit Flag → Earn Points → View Leaderboard Update → 
+Next Challenge or Module
+```
+
+#### Challenge Solving Flow
+```
+Challenge Page → Read Description → Spawn Instance → 
+[Loop: Try Exploit → Failed → Use Hint → Try Again] → 
+Success → Submit Flag → View Write-up → 
+Share on Social → Move to Next Challenge
+```
+
+### 6.8 Content Writing Guidelines (Anti-AI Voice)
+
+**Tone of Voice**:
+- ✅ **Technical & Direct**: "Exploit the SSRF vulnerability to access internal services"
+- ❌ **Friendly AI**: "Let's learn about SSRF together! 🎉"
+
+- ✅ **Confident**: "This challenge requires understanding of JWT algorithms"
+- ❌ **Uncertain**: "This challenge might help you learn about JWT, hopefully!"
+
+- ✅ **Concise**: "Find the flag in /etc/passwd"
+- ❌ **Verbose**: "Your objective in this challenge is to navigate to the /etc/passwd file and retrieve the flag that has been placed there for you to find"
+
+**Writing Style**:
+```
+BAD (AI-like):
+"Welcome to our exciting learning journey! 🚀 Today, we're going 
+to explore the fascinating world of SQL Injection! Don't worry, 
+we'll take it step by step together. Remember, everyone learns 
+at their own pace, and that's totally okay!"
+
+GOOD (HTB-style):
+"SQL Injection basics. Exploit the vulnerable login form to bypass 
+authentication. No WAF. Direct injection works. Find the admin 
+credentials in the users table."
+```
+
+**Challenge Descriptions**:
+```
+BAD:
+"In this fun challenge, you'll learn about Cross-Site Scripting! 
+Try to inject a script and see what happens. Good luck! 😊"
+
+GOOD:
+"Stored XSS in comment field. CSP bypass required. Target: steal 
+admin session cookie. Input sanitization disabled. Flag in admin 
+panel."
+```
+
+**Instructional Content**:
+- Use bullet points sparingly
+- Short paragraphs (2-3 lines max)
+- Code examples > long explanations
+- Show, don't just tell
+- Assume reader has basic knowledge
+- Link to docs for deep dives
+
+**Forbidden Phrases**:
+- ❌ "Let's dive in!"
+- ❌ "Don't worry..."
+- ❌ "Congratulations! 🎉"
+- ❌ "You're doing great!"
+- ❌ "Let's explore together..."
+- ❌ "This is your journey..."
+- ❌ "Exciting opportunity to learn..."
+- ❌ "Take your time and enjoy..."
+
+**Allowed Phrases**:
+- ✅ "Objective: ..."
+- ✅ "Requirements: ..."
+- ✅ "Hint: Check the..."
+- ✅ "Resources: ..."
+- ✅ "Target: ..."
+- ✅ "Vulnerability: ..."
+
+**Error Messages**:
+```
+BAD: "Oops! Something went wrong. Don't worry, try again! 😊"
+GOOD: "Invalid flag. Check your payload."
+
+BAD: "Great try! You're almost there! 🌟"
+GOOD: "Incorrect. Hint: Focus on parameter injection."
+```
+
+**Success Messages**:
+```
+BAD: "Congratulations! You did it! Amazing work! 🎊"
+GOOD: "Flag accepted. +50 points."
+
+BAD: "Woohoo! Level up! You're now a Pro! 🚀"
+GOOD: "Rank up: Professional. [View stats]"
+```
+
+### 6.9 Key Pages/Screens
+
+1. **Landing Page**
+   - Hero section dengan value proposition
+   - Feature highlights
+   - Category overview
+   - Statistics (users, challenges solved, etc.)
+   - Testimonials
+   - CTA: Start Learning Free
+
+2. **Dashboard (Post-login)**
+   - Welcome message & user stats
+   - Active challenges & continue learning
+   - Progress overview (% completion per category)
+   - Leaderboard widget
+   - Recent achievements
+   - Recommended next modules
+   - Activity feed
+
+3. **Learning Paths Page**
+   - Grid/list of 4 main categories
+   - Progress indicator per category
+   - Difficulty level
+   - Estimated time to complete
+   - Number of modules & challenges
+   - CTA: Start or Continue
+
+4. **Module Detail Page**
+   - Module title & description
+   - Difficulty & estimated time
+   - Progress indicator
+   - Theory content (collapsible sections)
+   - List of challenges in module
+   - Resources & references
+   - Discussion forum link
+   - CTA: Launch Lab or Start Challenge
+
+5. **Challenge Page**
+   - Challenge title & description
+   - Difficulty & points
+   - Connection info (IP, port) when instance active
+   - Flag submission form
+   - Hint buttons (with point cost)
+   - Timer (time spent)
+   - Instance controls (spawn, extend, terminate)
+   - Embedded terminal (optional)
+   - Tabs: Description, Hints, Write-ups, Discussion
+
+6. **Lab Environment Page**
+   - Full-screen mode option
+   - Connection details (SSH, RDP, Web URL)
+   - Embedded terminal/browser
+   - Challenge objectives sidebar
+   - Notes panel
+   - Time remaining
+   - Instance controls
+
+7. **Profile Page**
+   - User info & avatar
+   - Stats: Total points, rank, challenges solved, streak
+   - Achievements & badges display
+   - Activity graph
+   - Recent activity feed
+   - Certificates
+   - Edit profile button
+
+8. **Leaderboard Page**
+   - Tabs: Global, Monthly, Weekly, By Category
+   - Top 10 highlighted
+   - User's position highlighted
+   - Filters: Time period, Category
+   - User search
+
+9. **Community/Forum Page**
+   - Recent posts
+   - Categories/tags filter
+   - Search functionality
+   - Create post button
+   - Trending topics
+   - Featured write-ups
+
+10. **Admin Dashboard**
+    - Overview metrics
+    - User management table
+    - Module/Challenge CRUD
+    - Instance monitoring
+    - Content moderation queue
+    - Analytics & reports
+
+---
+
+1. **Landing Page** (Minimal, not marketing-heavy)
+
+**Structure**:
+```
+Hero Section (Full viewport):
+┌─────────────────────────────────────────┐
+│                                         │
+│         GethukSec                       │
+│         Master OWASP Security           │
+│                                         │
+│         [Start Free] [View Labs]        │
+│                                         │
+│         ▼ Scroll for more               │
+└─────────────────────────────────────────┘
+
+Stats Bar (Minimal):
+Active Users: 1,234  |  Challenges: 120  |  Labs Running: 45
+
+Categories (Grid, 4 cards):
+┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+│ Web App  │ │ API Sec  │ │ Mobile   │ │ LLM Sec  │
+│ 10 mods  │ │ 10 mods  │ │ 10 mods  │ │ 10 mods  │
+└──────────┘ └──────────┘ └──────────┘ └──────────┘
+
+How It Works (3 steps, icon + text):
+1. Choose path → 2. Solve challenges → 3. Earn rank
+
+Footer (Clean):
+Links | Docs | Discord | GitHub
+```
+
+**NO:**
+- ❌ Testimonial sliders with photos
+- ❌ "Trusted by 10,000+ companies"
+- ❌ Feature comparison tables
+- ❌ Video auto-playing
+- ❌ Chat widget
+- ❌ Newsletter popup
+
+**YES:**
+- ✅ Dark theme default
+- ✅ Minimal animations (fade-in only)
+- ✅ Direct CTAs
+- ✅ Quick registration (email + password)
+- ✅ Demo challenge preview (optional)
+
+2. **Dashboard (Post-login)**
+
+**Layout**:
+```
+┌─Navbar─────────────────────────────────┐
+│ [Logo] [Search] [Notif] [Avatar]       │
+├─Sidebar─┬──────────────────────────────┤
+│ Home    │ ┌──Stats────────────────────┐│
+│ Modules │ │ Rank: 47 | Points: 8,234  ││
+│ Labs    │ │ Streak: 12 days           ││
+│ Leader  │ └───────────────────────────┘│
+│ Profile │                              │
+│         │ ┌──Active Challenges────────┐│
+│ [Admin] │ │ 1. SQL Injection (50%)    ││
+│         │ │ 2. SSRF Bypass (25%)      ││
+│         │ │ [View All]                ││
+│         │ └───────────────────────────┘│
+│         │                              │
+│         │ ┌──Learning Path Progress───┐│
+│         │ │ Web App: [=====>    ] 50% ││
+│         │ │ API Sec: [==>       ] 20% ││
+│         │ └───────────────────────────┘│
+│         │                              │
+│         │ ┌──Top 5 Leaderboard────────┐│
+│         │ │ 1. user1   15,234 pts     ││
+│         │ │ ...                       ││
+│         │ └───────────────────────────┘│
+└─────────┴──────────────────────────────┘
+```
+
+**NO marketing elements, NO empty states with illustrations**
+
+3. **Module Detail Page**
+
+```
+┌─────────────────────────────────────────┐
+│ < Back to Web App Path                  │
+├─────────────────────────────────────────┤
+│ [MEDIUM] SQL Injection Fundamentals     │
+│ Est. 2-3 hours | 5 challenges           │
+│                                         │
+│ [========40%=========>        ] 2/5     │
+│                                         │
+│ ┌─Theory─────────────────────────────┐ │
+│ │ ## What is SQL Injection?          │ │
+│ │                                    │ │
+│ │ SQL injection allows attacker to   │ │
+│ │ execute arbitrary SQL queries...   │ │
+│ │                                    │ │
+│ │ ### Common Vectors                 │ │
+│ │ - Authentication bypass            │ │
+│ │ - Data extraction                  │ │
+│ │                                    │ │
+│ │ [Code examples...]                 │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Challenges─────────────────────────┐ │
+│ │ 1. [✓] Basic Auth Bypass     20pts │ │
+│ │ 2. [✓] Union-based SQLi      30pts │ │
+│ │ 3. [ ] Blind SQLi            40pts │ │
+│ │ 4. [ ] Time-based SQLi       50pts │ │
+│ │ 5. [ ] WAF Bypass            60pts │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ [Continue to Challenge 3 >]            │
+└─────────────────────────────────────────┘
+```
+
+4. **Challenge Page** (Already shown in section 6.3)
+
+5. **Lab Environment Page** (Full screen mode)
+
+```
+┌─────────────────────────────────────────┐
+│ SQL Injection Basic | 01:23:45 | ⬤ Active│
+│ [Fullscreen] [Terminate] [Extend]       │
+├────────┬────────────────────────────────┤
+│Objectives│                              │
+│──────────│  ┌─Terminal──────────────┐  │
+│☐ Find   │  │ root@target:~$        │  │
+│☐ Extract│  │ _                     │  │
+│☐ Dump   │  │                       │  │
+│         │  │                       │  │
+│Notes    │  │                       │  │
+│─────────│  │                       │  │
+│...      │  │                       │  │
+│         │  └───────────────────────┘  │
+│         │                              │
+│         │  Connection: http://target/  │
+│         │  Credentials: demo/demo      │
+└─────────┴──────────────────────────────┘
+```
+
+6. **Profile Page** (Clean stats focus)
+
+```
+┌─────────────────────────────────────────┐
+│ [Avatar]  username                      │
+│           user@email.com                │
+│           Joined: Jan 2026              │
+│                                         │
+│ ┌─Stats──────────────────────────────┐ │
+│ │ Rank: #47 (Professional)           │ │
+│ │ Points: 8,234                      │ │
+│ │ Challenges Solved: 45/120          │ │
+│ │ Streak: 12 days                    │ │
+│ │ Average Solve Time: 45 min         │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Activity Graph────────────────────┐  │
+│ │ [Chart: Submissions over time]    │  │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Achievements───────────────────────┐ │
+│ │ [Badge] [Badge] [Badge] ...       │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ ┌─Recent Activity────────────────────┐ │
+│ │ • Solved "SSRF Basics" 2hrs ago   │ │
+│ │ • Started "JWT Attacks" 1 day ago │ │
+│ └────────────────────────────────────┘ │
+│                                         │
+│ [Edit Profile] [Settings]              │
+└─────────────────────────────────────────┘
+```
+
+7. **Leaderboard Page** (Already shown in section 6.3)
+
+8. **Community/Forum Page** (Minimal design)
+
+```
+┌─────────────────────────────────────────┐
+│ Forum           [Search] [New Post]     │
+├─────────────────────────────────────────┤
+│ [All] [Web] [API] [Mobile] [LLM]       │
+├─────────────────────────────────────────┤
+│ ┌─Post─────────────────────────────────┐│
+│ │ How to bypass WAF in challenge X?   ││
+│ │ by user1 • 2hrs ago • 5 replies     ││
+│ │ [web-app] [waf-bypass]              ││
+│ └─────────────────────────────────────┘│
+│                                         │
+│ ┌─Post─────────────────────────────────┐│
+│ │ Write-up: Advanced SSRF Techniques  ││
+│ │ by user2 • 1 day ago • ⬆ 23        ││
+│ │ [writeup] [ssrf]                    ││
+│ └─────────────────────────────────────┘│
+│                                         │
+│ [Load more...]                          │
+└─────────────────────────────────────────┘
+```
+
+9. **Settings Page**
+
+```
+┌─────────────────────────────────────────┐
+│ Settings                                │
+├─────────────────────────────────────────┤
+│ Profile                                 │
+│ ├─ Email                                │
+│ ├─ Username                             │
+│ └─ Avatar                               │
+│                                         │
+│ Security                                │
+│ ├─ Change Password                      │
+│ ├─ Two-Factor Auth [Enable]            │
+│ └─ Active Sessions                      │
+│                                         │
+│ Preferences                             │
+│ ├─ Theme: [Dark] Light                 │
+│ ├─ Notifications: [On] Off             │
+│ └─ Privacy: Public Profile [✓]         │
+│                                         │
+│ Subscription                            │
+│ ├─ Current Plan: Free                  │
+│ └─ [Upgrade to Premium]                │
+│                                         │
+│ Danger Zone                             │
+│ └─ [Delete Account]                    │
+└─────────────────────────────────────────┘
+```
+
+10. **Admin Dashboard** (Clean table-based)
+
+```
+┌─────────────────────────────────────────┐
+│ Admin Panel                             │
+├─────────────────────────────────────────┤
+│ [Users] [Modules] [Challenges] [Instances]│
+├─────────────────────────────────────────┤
+│ ┌─Users Table───────────────────────── ┐│
+│ │ ID | Username | Email | Role | Status││
+│ │─────────────────────────────────────│││
+│ │ 1  | user1    | ...   | User | ●    ││
+│ │ 2  | admin    | ...   | Admin| ●    ││
+│ │ ... [Edit] [Delete] [View]          ││
+│ └─────────────────────────────────────┘│
+│                                         │
+│ [Prev] Page 1 of 10 [Next]             │
+└─────────────────────────────────────────┘
+```
+
+### 6.10 Design Anti-Patterns (What NOT to do)
+
+**UI Anti-Patterns**:
+1. ❌ Gradient buttons everywhere
+2. ❌ Card shadows > 4px
+3. ❌ Rounded corners > 12px (except avatars)
+4. ❌ Multiple font families (max 2: sans + mono)
+5. ❌ Colorful illustrations/mascots
+6. ❌ Overly spacious layouts (wasted space)
+7. ❌ Center-aligned text in tables
+8. ❌ Tooltips that block content
+9. ❌ Auto-playing anything
+10. ❌ Popup notifications (use top-right toast)
+
+**Content Anti-Patterns**:
+1. ❌ Marketing speak in product
+2. ❌ Overly encouraging messages
+3. ❌ Emoji in technical content
+4. ❌ "You can do it!" motivational
+5. ❌ Long-form tutorial prose
+6. ❌ Click here" links (use descriptive)
+7. ❌ Fake testimonials
+8. ❌ Countdown timers (except real lab time)
+9. ❌ "Limited offer" pressure tactics
+10. ❌ Gamification overload (confetti, etc)
+
+**Interaction Anti-Patterns**:
+1. ❌ Forced registration modals
+2. ❌ Newsletter popups
+3. ❌ Chat widgets
+4. ❌ Social media share begging
+5. ❌ "Rate us" prompts
+6. ❌ Onboarding tours (make it intuitive)
+7. ❌ Confirmation dialogs for everything
+8. ❌ Multi-step forms when unnecessary
+9. ❌ Disabled paste in password fields
+10. ❌ CAPTCHA overuse
+
+### 6.11 Inspiration Moodboard (Visual References)
+
+**Direct Inspiration**:
+- HackTheBox Machines page
+- TryHackMe Room interface
+- GitHub Dark theme
+- VSCode interface
+- Vercel Dashboard
+- Linear App (command bar, tables)
+- Stripe Dashboard (data viz)
+
+**Color Scheme Inspiration**:
+- Matrix green on black
+- Cyberpunk 2077 UI (subtle elements)
+- Blade Runner 2049 (muted neons)
+- Terminal color schemes (Dracula, Nord)
+
+**Typography Inspiration**:
+- Tech documentation sites (MDN, DevDocs)
+- Hacker News (minimalist)
+- GitHub README rendering
+
+**Layout Inspiration**:
+- Terminal multiplexers (tmux, screen)
+- Code editors (split panes)
+- System monitoring tools (htop aesthetic)
+
+---
+
+## 7. Monetization Strategy
+
+### 7.1 Pricing Tiers
+
+#### Free Tier
+- Access to all learning content (theory)
+- Limited lab time: 10 hours/month
+- 3 active instances at a time
+- Basic challenges
+- Community access
+- Basic leaderboard
+
+#### Premium Tier ($15-20/month or Rp 250.000-300.000)
+- Unlimited lab time
+- 10 active instances
+- All challenges including advanced
+- Priority instance spawning
+- Downloadable VMs for offline practice
+- Ad-free experience
+- Access to exclusive write-ups
+- Direct messaging with users
+- Extended hints & solutions
+- Early access to new content
+- Certificates with verification
+- 1 streak freeze/month
+
+#### Enterprise Tier (Custom pricing)
+- All Premium features
+- Custom learning paths
+- Team management dashboard
+- Progress reporting for team members
+- Private instances
+- Custom challenges for company
+- SSO integration
+- Dedicated support
+- Bulk pricing for teams
+- Compliance reports
+
+### 7.2 Additional Revenue Streams
+
+- **One-time Course Purchases**: Bundle per category
+- **Certification Exams**: Paid proctored exams for official certification
+- **Corporate Training**: On-site or virtual training sessions
+- **Sponsored Challenges**: Companies sponsor challenges related to their tech stack
+- **Affiliate**: Tools, books, courses recommendation with affiliate links
+- **Job Board**: Premium job listings for cybersecurity positions
+
+---
+
+## 8. Content Creation Strategy
+
+### 8.1 Content Development Phases
+
+**Phase 1 - MVP (3-4 months)**
+- OWASP Web App Top 10 (2025): 10 modules, 30 challenges
+- Basic platform features (auth, labs, challenges, leaderboard)
+- Free tier only
+
+**Phase 2 - Expansion (2-3 months)**
+- OWASP API Security Top 10 (2023): 10 modules, 30 challenges
+- Premium tier launch
+- Community features (forum, write-ups)
+
+**Phase 3 - Advanced (2-3 months)**
+- OWASP Mobile Top 10 (2024): 10 modules, 30 challenges
+- Advanced challenges & CTF mode
+- Certification system
+
+**Phase 4 - Cutting Edge (2-3 months)**
+- OWASP LLM Top 10 (2025): 10 modules, 25 challenges
+- Enterprise tier
+- Team features
+
+### 8.2 Content Quality Guidelines
+
+**Per Module Requirements**:
+- 2000-3000 words theory content
+- At least 3 challenges (easy, medium, hard)
+- 1 hands-on lab environment
+- Real-world examples & case studies
+- References & further reading
+- Cheat sheet/quick reference
+- Remediation guide
+
+**Challenge Requirements**:
+- Clear objective & description
+- Realistic vulnerability scenario
+- Multiple solution paths (if applicable)
+- Difficulty rating justified
+- Estimated solve time
+- 2-3 hints available
+- Official write-up/solution
+- Tested by at least 2 beta testers
+
+### 8.3 Content Contributors
+
+- **In-house Team**: Core modules & platform
+- **Guest Experts**: Advanced challenges, specialized topics
+- **Community**: User-generated challenges (reviewed & curated)
+- **Partnerships**: Industry experts, universities, security companies
+
+---
+
+## 9. Marketing & Growth Strategy
+
+### 9.1 Launch Strategy
+
+**Pre-launch (2 months before)**:
+- Build landing page with email capture
+- Create social media presence (Twitter, LinkedIn, Instagram)
+- Reach out to cybersecurity influencers
+- Partner with local security communities
+- Beta testing program (100 users)
+
+**Launch**:
+- Product Hunt launch
+- Press release to tech media
+- Webinar: "Introducing GethukSec"
+- Launch discount: 3 months premium for price of 2
+- CTF competition with prizes
+
+**Post-launch**:
+- Weekly content releases
+- User testimonials & case studies
+- Referral program (invite 3 friends = 1 month premium)
+- Guest blog posts on security sites
+
+### 9.2 Marketing Channels
+
+- **Content Marketing**: Blog posts on cybersecurity topics, SEO optimization
+- **Social Media**: Twitter threads, LinkedIn articles, Instagram infographics
+- **YouTube**: Module previews, walkthrough videos, security tips
+- **Partnerships**: Universities, security communities, tech companies
+- **Events**: Sponsor security conferences, run workshops
+- **Paid Ads**: Google Ads, LinkedIn Ads (target: IT professionals, students)
+
+### 9.3 Community Building
+
+- Discord server untuk real-time discussion
+- Monthly virtual meetups
+- Annual GethukSec Conference
+- Bug bounty program untuk platform
+- Ambassador program (student ambassadors)
+- Open source contributions (share tools, scripts)
+
+---
+
+## 10. Analytics & Metrics
+
+### 10.1 Key Metrics to Track
+
+**User Metrics**:
+- Daily/Weekly/Monthly Active Users (DAU/WAU/MAU)
+- Registration rate & sources
+- User retention (1-day, 7-day, 30-day)
+- Churn rate
+- Conversion rate (free → premium)
+
+**Engagement Metrics**:
+- Average session duration
+- Challenges completed per user
+- Module completion rate
+- Lab spawn rate & duration
+- Forum posts & interactions
+- Write-up submissions
+
+**Learning Metrics**:
+- Average time to complete module
+- Success rate per challenge
+- Hint usage rate
+- Retry attempts per challenge
+- Skill progression over time
+
+**Business Metrics**:
+- Monthly Recurring Revenue (MRR)
+- Customer Acquisition Cost (CAC)
+- Lifetime Value (LTV)
+- CAC:LTV ratio
+- Revenue by tier
+
+**Technical Metrics**:
+- Platform uptime
+- Lab spawn time
+- API response times
+- Error rates
+- Resource utilization
+
+### 10.2 Analytics Tools
+
+- **Google Analytics**: Web traffic & behavior
+- **Mixpanel/Amplitude**: Product analytics & funnels
+- **Hotjar**: Heatmaps & session recordings
+- **Custom Dashboard**: Admin analytics built in-app
+- **Prometheus + Grafana**: Infrastructure monitoring
+
+---
+
+## 11. Risks & Mitigation
+
+### 11.1 Technical Risks
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| Instance abuse (crypto mining) | High | Medium | Resource limits, monitoring, automated detection |
+| Platform DDoS | High | Medium | CDN, rate limiting, DDoS protection (CloudFlare) |
+| Data breach | High | Low | Regular security audits, encryption, minimal data collection |
+| Scaling issues during peak | Medium | High | Auto-scaling, load testing, performance optimization |
+| Lab environment exploits escaping isolation | High | Low | Regular security patches, container hardening, network policies |
+
+### 11.2 Business Risks
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| Slow user adoption | High | Medium | Strong marketing, free tier, community building |
+| Low conversion to premium | Medium | Medium | Clear value proposition, trial period, feature gating |
+| High infrastructure costs | High | Medium | Efficient resource usage, tiered pricing, cost monitoring |
+| Content becomes outdated | Medium | High | Regular content updates, community contributions |
+| Competition from established platforms | Medium | High | Unique positioning (Indonesia, OWASP focus), quality content |
+
+### 11.3 Legal & Compliance Risks
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| User uses platform for illegal activities | High | Low | Terms of Service, activity monitoring, cooperation with authorities |
+| Copyright issues with content | Medium | Low | Original content, proper attribution, legal review |
+| Data privacy violations (GDPR, local laws) | High | Low | Privacy policy, user consent, data minimization, legal compliance |
+
+---
+
+## 12. Success Criteria & Launch Readiness
+
+### 12.1 MVP Launch Criteria (Go/No-Go)
+
+**Must Have**:
+- [x] User authentication & authorization working
+- [x] At least 10 complete modules (1 category) live
+- [x] Lab environment spawning & management functional
+- [x] Flag submission & validation working
+- [x] Points & leaderboard system implemented
+- [x] Basic user profile & dashboard
+- [x] Mobile responsive design
+- [x] Security testing completed (pentest)
+- [x] Performance testing passed (100 concurrent users)
+- [x] Documentation (user guide, FAQ)
+- [x] Terms of Service & Privacy Policy published
+- [x] Payment system integrated (for future premium)
+- [x] Monitoring & alerting set up
+
+**Nice to Have**:
+- [ ] Community forum
+- [ ] Write-up system
+- [ ] Advanced challenges
+- [ ] Certificates
+
+### 12.2 Post-Launch Success (3 Months)
+
+- 5,000+ registered users
+- 40% MAU
+- Average 3 challenges solved per active user
+- 95%+ platform uptime
+- < 5 second lab spawn time
+- Net Promoter Score (NPS) > 40
+- 100+ forum posts/week
+
+---
+
+## 13. Roadmap
+
+### Q1 2026: MVP Launch
+- Complete OWASP Web App Top 10 modules
+- Launch free tier
+- Basic platform features
+- Beta testing & refinement
+- Public launch
+
+### Q2 2026: Premium & API Security
+- Premium tier launch
+- OWASP API Security Top 10 modules
+- Community features (forum, write-ups)
+- Mobile app (optional)
+- Payment integration
+
+### Q3 2026: Mobile & Certification
+- OWASP Mobile Top 10 modules
+- Certification system
+- Advanced challenges & CTF mode
+- Team features (basic)
+- Partnership program
+
+### Q4 2026: AI Security & Enterprise
+- OWASP LLM Top 10 modules
+- Enterprise tier
+- Advanced team management
+- API for integrations
+- Year-end CTF competition
+
+### 2027 & Beyond
+- Additional categories (Cloud Security, IoT Security)
+- Advanced specializations
+- Proctored certification exams
+- Corporate training expansion
+- International markets
+
+---
+
+## 14. Team & Resources
+
+### 14.1 Required Team (Initial)
+
+**Core Team**:
+- 1 Product Manager
+- 2 Full-stack Engineers (Frontend + Backend)
+- 1 DevOps Engineer
+- 1-2 Content Creators/Security Researchers
+- 1 UI/UX Designer (part-time/contract)
+- 1 Community Manager (part-time initially)
+
+**Advisory**:
+- Security experts
+- Educational consultants
+- Business advisor
+
+### 14.2 Budget Estimate (MVP - 6 months)
+
+**Personnel** (Assuming Indonesia rates):
+- Engineers: $60,000 (3 engineers @ $20k/6 months)
+- Content Creators: $24,000 (2 creators @ $12k/6 months)
+- Designer: $6,000 (contract)
+- PM: $18,000
+- **Total**: ~$108,000
+
+**Infrastructure**:
+- Cloud hosting: $3,000 ($500/month)
+- Domain, CDN, services: $1,000
+- **Total**: ~$4,000
+
+**Marketing & Operations**:
+- Marketing budget: $10,000
+- Legal, accounting: $3,000
+- Tools, licenses: $2,000
+- **Total**: ~$15,000
+
+**Grand Total MVP**: ~$127,000 USD (~ Rp 2 miliar)
+
+---
+
+## 15. Appendix
+
+### 15.1 Glossary
+
+- **BOLA**: Broken Object Level Authorization
+- **BFLA**: Broken Function Level Authorization
+- **CTF**: Capture The Flag
+- **LLM**: Large Language Model
+- **OWASP**: Open Web Application Security Project
+- **SSRF**: Server-Side Request Forgery
+- **XSS**: Cross-Site Scripting
+
+### 15.2 References
+
+- OWASP API Security: https://owasp.org/API-Security/
+- OWASP Top 10: https://owasp.org/Top10/
+- OWASP LLM Top 10: https://genai.owasp.org/llm-top-10/
+- OWASP Mobile Top 10: https://owasp.org/www-project-mobile-top-10/
+- HackTheBox: https://hackthebox.com
+- TryHackMe: https://tryhackme.com
+
+### 15.3 Document History
+
+| Version | Date | Author | Changes |
+|---------|------|--------|---------|
+| 1.0 | 2025-12-30 | Product Team | Initial comprehensive PRD |
+
+---
+
+## Questions & Feedback
+
+For questions or suggestions regarding this PRD, please contact:
+- Product Team: [email]
+- Technical Questions: [email]
+
+**Document Status**: Ready for development handoff to Cursor

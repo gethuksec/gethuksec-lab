@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+*.log
+coverage
+.vscode
+.idea
+*.test.go
+*_test.go
+
